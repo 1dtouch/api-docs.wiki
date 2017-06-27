@@ -96,9 +96,9 @@ Facebook
           "email": "kevin.chavanne@gmail.com",
           "pseudo": "kevcha",
           "access_token": "Foo", 
-          "authorization_token": "Bar",
-          "guest_account_email": "ym9uam91cgo@divercities-guest.1d-lab.eu"
-      }
+          "authorization_token": "Bar"
+      },
+      "guest_account_email": "ym9uam91cgo@divercities-guest.1d-lab.eu"
   }
 
 Deezer
@@ -116,9 +116,9 @@ Deezer
           "email": "kevin.chavanne@gmail.com",
           "pseudo": "kevcha",
           "access_token": "Foo", 
-          "authorization_token": "Bar",
-          "guest_account_email": "ym9uam91cgo@divercities-guest.1d-lab.eu"
-      }
+          "authorization_token": "Bar"
+      },
+      "guest_account_email": "ym9uam91cgo@divercities-guest.1d-lab.eu"
   }
 
 Spotify
@@ -136,9 +136,9 @@ Spotify
           "email": "kevin.chavanne@gmail.com",
           "pseudo": "kevcha",
           "access_token": "Foo", 
-          "authorization_token": "Bar",
-          "guest_account_email": "ym9uam91cgo@divercities-guest.1d-lab.eu"
-      }
+          "authorization_token": "Bar"
+      },
+      "guest_account_email": "ym9uam91cgo@divercities-guest.1d-lab.eu"
   }
 
 Soundcloud
@@ -156,9 +156,9 @@ Soundcloud
       "email": "kevin.chavanne@gmail.com",
       "pseudo": "kevcha",
       "access_token": "Foo", 
-      "authorization_token": "Bar",
-      "guest_account_email": "ym9uam91cgo@divercities-guest.1d-lab.eu"
+      "authorization_token": "Bar"
     }
+    "guest_account_email": "ym9uam91cgo@divercities-guest.1d-lab.eu"
   }
 
 1D touch
@@ -176,9 +176,9 @@ Soundcloud
       "email": "kevin.chavanne@gmail.com",
       "pseudo": "kevcha",
       "access_token": "Foo", 
-      "authorization_token": "Bar",
-      "guest_account_email": "ym9uam91cgo@divercities-guest.1d-lab.eu"
+      "authorization_token": "Bar"
     }
+    "guest_account_email": "ym9uam91cgo@divercities-guest.1d-lab.eu"
   }
 
 Paramètres
