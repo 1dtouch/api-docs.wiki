@@ -68,8 +68,162 @@ Dans le cas ou un / plusieurs champs ne sont pas valides ou pas disponibles (ema
     }
   }
 
-L'équivalent anglais est renvoyé dans le cas d'une locale `en`.
+L'équivalent anglais est renvoyé dans le cas d'une locale ``en``.
 
+Créer un utilisateur ou connecter un utilisateur existant via Oauth
+-------------------------------------------------------------------
+
+L'oauth est faite par le frontend. Il fournit alors dans la requête (décrit ci-dessous) les tokens oauth.
+Les requêtes n'ont pas besoin des query parameter ``divercities_user_token`` et ``divercities_user_uuid``. L'utilisateur
+est identifié par son email.
+
+Si l'utilisateur existe déjà (vérifié via l'email), son compte est connecté avec le service concerné. Sinon
+un compte user connecté est créé. 
+
+Facebook
+''''''''
+
+::
+
+  POST /v1/oauth/facebook
+  
+  {
+      "brand": {
+          "uuid": "73e18ae7-1e23-40fa-be80-c8ce7e1e54c0"
+      },
+      "user": {
+          "email": "kevin.chavanne@gmail.com",
+          "pseudo": "kevcha",
+          "access_token": "Foo", 
+          "authorization_token": "Bar",
+          "guest_account_email": "ym9uam91cgo@divercities-guest.1d-lab.eu"
+      }
+  }
+
+Deezer
+''''''
+
+::
+
+  POST /v1/oauth/deezer
+  
+  {
+      "brand": {
+          "uuid": "73e18ae7-1e23-40fa-be80-c8ce7e1e54c0"
+      },
+      "user": {
+          "email": "kevin.chavanne@gmail.com",
+          "pseudo": "kevcha",
+          "access_token": "Foo", 
+          "authorization_token": "Bar",
+          "guest_account_email": "ym9uam91cgo@divercities-guest.1d-lab.eu"
+      }
+  }
+
+Spotify
+'''''''
+
+::
+
+  POST /v1/oauth/spotify
+  
+  {
+      "brand": {
+          "uuid": "73e18ae7-1e23-40fa-be80-c8ce7e1e54c0"
+      },
+      "user": {
+          "email": "kevin.chavanne@gmail.com",
+          "pseudo": "kevcha",
+          "access_token": "Foo", 
+          "authorization_token": "Bar",
+          "guest_account_email": "ym9uam91cgo@divercities-guest.1d-lab.eu"
+      }
+  }
+
+Soundcloud
+''''''''''
+
+::
+
+  POST /v1/oauth/soundcloud
+  
+  {
+    "brand": {
+      "uuid": "73e18ae7-1e23-40fa-be80-c8ce7e1e54c0"
+    },
+    "user": {
+      "email": "kevin.chavanne@gmail.com",
+      "pseudo": "kevcha",
+      "access_token": "Foo", 
+      "authorization_token": "Bar",
+      "guest_account_email": "ym9uam91cgo@divercities-guest.1d-lab.eu"
+    }
+  }
+
+1D touch
+''''''''
+
+::
+
+  POST /v1/oauth/onedtouch
+  
+  {
+    "brand": {
+      "uuid": "73e18ae7-1e23-40fa-be80-c8ce7e1e54c0"
+    },
+    "user": {
+      "email": "kevin.chavanne@gmail.com",
+      "pseudo": "kevcha",
+      "access_token": "Foo", 
+      "authorization_token": "Bar",
+      "guest_account_email": "ym9uam91cgo@divercities-guest.1d-lab.eu"
+    }
+  }
+
+Paramètres
+''''''''''
+
+| Nom | Type | Description  |
+| ------ | ------ | ----- |
+|  user[email]  |  string  |  Email de l'utisateur  |
+|  user[pseudo]  |  string  |  Nom / Pseudo de l'utilisateur  |
+|  user[access_token]  |  string  |  Facebook access token  |
+|  user[authorization_token]  |  string  |  Facebook authorization token  |
+|  brand[uuid]  |  string  |  Identifiant de la marque  |
+
+==================== =========== ============
+Nom                  Type        Description 
+==================== =========== ============
+user[email]          string      Email de l'utisateur  
+user[password]       string      Mot de passe de l'utilisateur (min 6 caractères)  
+user[name]           string      Nom / Pseudo de l'utilisateur  
+user[access_token]   string      Token oauth du service concerné
+guest_account_email  string      [Optionnel] Pour rattacher le nouveau compte à un compte guest. Les données attachées au compte guest seront
+                                 transférées au nouveau compte. Le compte guest n'existera plus.
+brand[uuid]          string      Identifiant de la marque (Dans notre cas, l'identifiant de Divercities - vous sera transmit plus tard - ) 
+==================== =========== ============
+
+Réponse
+'''''''
+
+- Dans le cas où les paramètres sont valides
+
+  ::
+  
+    200 Ok
+    
+    {
+      "name":"{nom utilisateur}",
+      "email":"{email utilisateur}",
+      "authentication_token":"{token d'authentification}",
+      "uuid":"{uuid utilisateur}"
+    }
+
+- Dans le cas où les paramètres sont invalides
+
+  ::
+  
+    400 Bad Request
 
 Sessions
 ========
@@ -1591,3 +1745,6 @@ Une piste musicale issue de 1dtouch
       }
 
   } 
+
+
+
