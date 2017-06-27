@@ -1,0 +1,1447 @@
+
+.. contents:: Table des matières
+  :backlinks: none
+  :depth: 2
+
+
+Multilang
+=========
+
+De manière générale, l'api renvoie le contenu en fonction du header fourni lors de la requête :
+
+``Accept-Language: fr-FR;q=1, nl-FR;q=0.9, en-FR;q=0.8, en-GB;q=0.7, de-DE;q=0.6``
+
+
+Favoris Divercities
+===================
+
+Index des favoris
+-----------------
+
+- Le résultat est `paginé <https://github.com/1dtouch/1dtouch-music/wiki/DC-API-v1#pagination>`_.
+- Le endpoint renvoit dans le même tableau des objets ``capsule`` et des objets ``journey``. Voir le JSON ci dessous
+  pour le détail de chacun de ces types.
+- **implémenté**
+
+``GET /v2/favorites?lat={lat}&long={long}&type={type}``
+
+Paramètres
+''''''''''
+
+===== ====== ============ 
+Nom   Type   Description  
+===== ====== ============ 
+lat   float  Latitude de l'utilisateur 
+long  float  Longitude de l'utilisateur 
+type  string [Facultatif] Ne renvoit que les favoris du type indiqué. Les valeurs possibles : ``journey`` ou ``capsule``
+===== ====== ============ 
+
+Note: La latitude et la longitude sont nécessaire au calcul de la distance entre l'utilisateur et la capsule
+
+Réponse
+'''''''
+
+::
+
+  200 Ok
+  
+  [
+    {
+      "id": 3,
+      "resource_type": "Capsule",
+      "position": 0, /* Seulement quand le filtre type est spécifié */
+      "resource":
+      {
+        "id": 10,
+        "title": "Capsule 1",
+        "summary": "Lorem ipsum",
+        "address": "Saint-Etienne",
+        "phone": "0477329562",
+        "website": "http://example.com",
+        "latitude": 45.439695,
+        "longitude": 4.3871779,
+        "tags": ["Rock", "Pop"],
+        "categories": ["concert"]
+        "cover":
+        {
+          "small_url": "http://placehold.it/100",
+          "medium_url": "http://placehold.it/300",
+          "large_url": "http://placehold.it/600"
+        },
+        "favorited": true,
+        "favorite_id": 3,
+        "like_status": <"liked"|"disliked"|null>,
+        "customer": {
+          id: 1,
+          name: "Mon client"
+        },
+        "resource_types": ["video", "playlist", "book"],
+      },
+      "created_at": "2016-10-26T12:41:22+02:00",
+      "updated_at": "2016-10-26T12:41:22+02:00"
+    },
+    {
+      "id": 4,
+      "resource_type": "Journey",
+      "resource":
+      {
+        "id": 1,
+        "title": "mon parcours",
+        "summary": "Lorem ispum dolor",
+        "editorialist": {
+          "name": "William",
+          "email": "william@1d-lab.eu"
+        },
+        "cover": {
+          "small_url": "http://cover.com/small",
+          "medium_url": "http://cover.com/medium",
+          "large_url": "http://cover.com/large"
+        },  
+        "nb_capsules": 6,
+        "favorited": true,
+        "favorite_id": 4,
+        "like_status": <"liked"|"disliked"|null>,
+        "city": {
+          "name": "paris",
+          "description": "Paris, France",
+          "place_id": "ChIJD7fiBh9u5kcRYJSMaMOCCwQ"
+        },
+      },
+      "created_at": "2016-10-26T12:41:22+02:00",
+      "updated_at": "2016-10-26T12:41:22+02:00"
+    }
+  ]
+
+
+Réordonner des favoris
+----------------------
+
+Pour réordonner un favori, il faut faire une requête avec le ``favorite_id`` du favori à bouger et l'index de sa nouvelle position.
+La position des autres favoris est mise à jour automatiquement suite à l'insertion du favori à sa nouvelle place.
+
+
+L'ordre des favoris est valable par type d'objet seulement. C'est à dire qu'il est valide pour une requête avec ``?type=capsule``
+ou ``?type=journey``. Sans ce filtre, les favoris sont renvoyé sans ordre prédéfini.
+
+- **implémenté**
+
+Requête
+'''''''
+
+::
+
+  PATCH /v2/favorites/6
+
+  {
+    position: 1
+  }
+
+Cette requête place le favori dont le ``favorite_id`` vaut 6 en deuxième position.
+
+
+Obtenir le favori suivant
+-------------------------
+
+Cet appel permet de trouver le favori suivant le favori donné, selon l'ordre des favoris établi par un utilisateur pour un type de 
+favori donné. 
+
+``GET /v2/favorites/:type/:favorite_id/next?lat={lat}&long={long}&type={type}``
+
+Paramètres
+''''''''''
+
+============= ======= ============ 
+Nom           Type    Description  
+============= ======= ============ 
+type          string  Le type de favori concerné. Les valeurs possibles : ``journey`` ou ``capsule``
+favorite_id   integer L'ID du favori (valeur de la propriété ``"favorite_id"`` dans le JSON d'une resource), à ne pas confondre
+                      avec l'ID de la resource
+lat           float   Latitude de l'utilisateur 
+long          float   Longitude de l'utilisateur 
+============= ======= ============ 
+
+Réponse
+'''''''
+
+- S'il y a un favori suivant : le JSON de l'objet favori (même format que la réponse à l'appel `index des favoris <Index des favoris_>`_
+- S'il s'agit du dernier favori (pas de favori suivant à renvoyer), **HTTP status 204** (no content)
+
+
+Favoris 1D touch
+================
+
+Généralités
+-----------
+
+- Le résultat est `paginé <https://github.com/1dtouch/1dtouch-music/wiki/DC-API-v1#pagination>`_.
+- Les items sont triés manuellement par l'utilisateur
+- Un objet favori peut être de type ``Capsule`` (capsule 1dtouch, différent d'une capsule divercities), ``Playlist``,
+  ``Label``, ``Artist``, ``Album``
+- **implémenté**
+
+Réponse : 
+''''''''''
+
+::
+
+  [
+    {
+      "type": "Capsule",
+      "id": 104,
+      "title": "Capsule 1",
+      "cover": {
+        "small_url": "http://placehold.it/100",
+        "medium_url": "http://placehold.it/300",
+        "large_url": "http://placehold.it/600"
+      },
+      "author": "Chuck Norris"
+    },
+    {
+      "type": "Playlist",
+      "id": 1008,
+      "title": "Playlist 2",
+      "cover": {
+        "small_url": "https://unsplash.it/170/65?random",
+        "medium_url": "https://unsplash.it/340/130?random",
+        "large_url": "https://unsplash.it/580/260?random"
+      },
+      "author": "Chuck Norris"
+    },
+    {
+      "type": "Album",
+      "id": 2,
+      "title": "Album 1",
+      "cover": {
+        "small_url": "http://placehold.it/100",
+        "medium_url": "http://placehold.it/300",
+        "large_url": "http://placehold.it/600"
+      },
+      "author": "Chuck Norris"
+    },
+    {
+      "type": "Label",
+      "id": 2,
+      "title": "Label 1",
+      "cover": {
+        "small_url": "http://placehold.it/100",
+        "medium_url": "http://placehold.it/300",
+        "large_url": "http://placehold.it/600"
+      }
+    },
+    {
+      "type": "Artist",
+      "id": 2,
+      "title": "Artist 1",
+      "cover": {
+        "small_url": "http://placehold.it/100",
+        "medium_url": "http://placehold.it/300",
+        "large_url": "http://placehold.it/600"
+      }
+    },
+    ...
+  ]
+
+Index de *Mes favoris*
+----------------------
+
+utilisé par l'écran *Favoris > 1D touch*
+
+- **implémenté**
+
+``GET /v2/favorites/1dtouch/myfavorites``
+
+Les objets renvoyés dans la réponse suivent le format décrit ci-dessus, avec deux propriétés supplémentaires : 
+  
+  - ``position``: explicite la position du favori dans la liste
+  - ``favorite_id``: identifiant du favori (à différencier de ``id`` qui est l'identifiant de l'objet favorisé, i.e l'album, l'artiste, ...). 
+    À utiliser notamment pour les requêtes pour réordonner les favoris.
+
+
+Exemple pour un favori de type ``Album`` : 
+
+::
+
+  {
+    "type": "Album",
+    "id": 2,
+    "favorite_id": 11,
+    "position": 1,
+    "title": "Album 1",
+    "cover": {
+      "small_url": "http://placehold.it/100",
+      "medium_url": "http://placehold.it/300",
+      "large_url": "http://placehold.it/600"
+    },
+    "author": "Chuck Norris"
+  }
+
+
+Index de *Mon lieu*
+-------------------
+
+utilisé par l'écran *Favoris > Mon lieu*
+
+- **implémenté**
+
+``GET /v2/favorites/1dtouch/myplace``
+
+
+Index de *La réserve*
+---------------------
+
+utilisé par l'écran *Favoris > La réserve*
+
+- **implémenté**
+
+``GET /v2/favorites/1dtouch/storeroom``
+
+
+Réordonner des favoris
+----------------------
+
+Seul les *favoris 1dtouch* peuvent être réordonnées (pas ceux de  "mon lieu" et "la réserve").
+
+Pour réordonner un favori, il faut faire une requête avec le ``favorite_id`` du favori à bouger et l'index de sa nouvelle position.
+La position des autres favoris est mise à jour automatiquement suite à l'insertion du favori à sa nouvelle place.
+
+
+- **implémenté**
+
+Requête
+'''''''
+
+::
+
+  PATCH /v2/favorites/1dtouch/myfavorites/6
+
+  {
+    position: 1
+  }
+
+Cette requête place le favori dont le ``favorite_id`` vaut 6 en deuxième position.
+
+
+
+Liste des tracks d'un favori 1D touch
+-------------------------------------
+
+- Le résultat est `paginé <https://github.com/1dtouch/1dtouch-music/wiki/DC-API-v1#pagination>`_.
+- **implémenté**
+
+Retourne la liste des tracks d'un favori 1D touch.
+Utiliser les champs `type` et `id` du favoris pour réaliser la requête
+
+``GET /v2/favorites/1dtouch/:type/:id/tracks``
+
+Réponse
+'''''''
+
+.. parsed-literal::
+
+  200 Ok
+  
+  [
+      `<track> <Track_>`_,
+      ...
+  ]
+
+
+Partage Spotify/Deezer/1Dtouch
+==============================
+
+- **implémenté**
+
+On partage des tracks, pour partager des playlists on POSTe la liste des tracks.
+
+Requête
+-------
+
+::
+
+  POST /v2/share/:service
+
+  {
+    track_ids: [136, 18766]
+  }
+
+
+Note: ``service`` à spécifier parmi ``spotify``, ``deezer``, ``1dtouch``
+
+Réponse
+-------
+
+- ``HTTP 200`` : OK
+- ``HTTP 504`` : Timeout lors de la communication avec l'API du service
+
+Parcours
+========
+
+Index des parcours
+------------------
+
+- **implémenté**
+
+Utilisé par l'écran "Activités" => "Parcours Thématiques", pour la selection d'un parcours
+(recherche parmi les parcours d'une ville)
+
+Retourne : une liste d'objets Journey qui correspond au critères de la requête
+
+- Le résultat est `paginé <https://github.com/1dtouch/1dtouch-music/wiki/DC-API-v1#pagination>`_.
+- Les parcours sont triés par proximité avec la position de l'utilisateur
+
+``GET /v2/journeys?city={city_id}&lat={latitude}&long={longitude}&radius={radius}``
+
+Paramètres :
+''''''''''''
+
+=========   ========  ===============
+Nom         Type      Description 
+=========   ========  ===============
+city_id     string    Id de la ville tel que renvoyé par le endpoint `GET /v2/journeys/cities <Index des villes comportant des parcours_>`_ (champ ``place_id``)
+lat         float     Latitude (position de l'utilisateur) 
+long        float     Longitude (position de l'utilisateur) 
+radius      float     Rayon de recherche des parcours autour de l'user 
+=========   ========  ===============
+
+Cas d'usage :
+
+- Avec le param ``city_id`` : Renvoie les parcours affectés à la ville spécifiée. 
+- Avec le param ``radius`` : latitude et longitude obligatoires. Renvoi les parcours dont au moins une capsule se trouve
+  dans le rayon spécifié autour de la position de l'utilisateur. 
+- Avec les params ``longitude`` et ``latitude`` seulement (sans ``radius``). Renvoi l'intégralité des parcours, triés 
+  par proximité avec la position de l'utilisateur. 
+- *Attention* : ``radius`` et ``city`` ne doivent pas être utilisés ensemble. Comportement indéfini dans ce cas.
+
+
+Réponse : 
+''''''''''
+
+::
+
+  [{
+    "id": 1,
+    "title": "mon parcours",
+    "summary": "Lorem ispum dolor",
+    "editorialist": {
+      "name": "William",
+      "email": "william@1d-lab.eu"
+    },
+    "cover": {
+      "small_url": "http://cover.com/small",
+      "medium_url": "http://cover.com/medium",
+      "large_url": "http://cover.com/large"
+    },  
+    "nb_capsules": 6,
+    "favorited": true,
+    "favorite_id": 122,
+    "like_status": <"liked"|"disliked"|null>,
+    "city": {
+      "name": "paris",
+      "description": "Paris, France",
+      "place_id": "ChIJD7fiBh9u5kcRYJSMaMOCCwQ"
+    },
+  },
+  ...
+  ]
+
+
+Notes :
+
+- ``favorite_id`` n'est présent que si le parcours est présent dans les favoris de l'utilisateur (``favorited`` vaut ``true``)
+
+Détail d'un parcours
+--------------------
+
+- **implémenté**
+
+
+``GET /v2/journeys/:id?lat={latitude}&long={longitude}``
+
+Paramètres
+''''''''''
+
+====== ====== =======
+Nom    Type   Description  
+====== ====== =======
+lat    float  Latitude de l'utisateur 
+long   float  Longitude de l'utilisateur 
+id     int    Identifiant du parcours  
+====== ====== =======
+
+Note : La latitude et la longitude de l'utilisateur sont obligatoire, pour calculer la distance entre les capsules et l'utilisateur
+
+Réponse
+'''''''
+
+.. parsed-literal::
+
+  {
+    "id": 1,
+    "title": "Journey 1",
+    "summary": "Lorem ispum dolor",
+    "description": "Lorem ipsum dolor sit amet",
+    "center": [ 48.84741270000001, 2.3423381 ],
+    "radius": 7.073230889886872e-13,
+    "favorited": true,
+    "favorite_id": 122,
+    "like_status": <"liked"\|"disliked"\|null>,
+    "cover": {
+      "small_url": "http://cover.com/small",
+      "medium_url": "http://cover.com/medium",
+      "large_url": "http://cover.com/large"
+    },
+    "created_at": "2016-10-18T12:22:30+02:00",
+    "updated_at": "2016-10-18T12:22:30+02:00",
+    "customer": {
+      "id": 1,
+      "name": "Customer 1",
+      "email": "customer1@example.com",
+      "phone": "0477329562",
+      "website": "http://example.com",
+      "address": "Saint-Etienne",
+      "latitude": 45.439695,
+      "longitude": 4.3871779,
+      "is_always_open": false,
+      "opening_time": `<opening-time> <Opening time_>`_
+    },
+    "capsules": [
+      {
+        <capsule_schema ci-dessous>
+      },
+      ...
+    ],
+    "editorialist": {
+      "name": "Editorialist",
+      "email": "editorialist@1d-lab.eu"
+    },
+    "city": {
+      "name": "paris",
+      "description": "Paris, France",
+      "place_id": "ChIJD7fiBh9u5kcRYJSMaMOCCwQ"
+    }
+  }
+
+Notes :
+
+- ``favorite_id`` n'est présent que si le parcours est présent dans les favoris de l'utilisateur (``favorited`` vaut ``true``)
+
+Schema d'une capsule 
+~~~~~~~~~~~~~~~~~~~~
+
+.. parsed-literal::
+
+  {
+    "id": 4,
+    "title": "Capsule 1",
+    "position": 1,
+    "summary": "Lorem ipsum",
+    "description": "Lorem ipsum dolor sin amet",
+    "address": "Saint-Etienne",
+    "phone": "0477329562",
+    "website": "http://example.com",
+    "is_always_open": false,
+    "opening_time": `<opening-time> <Opening time_>`_,
+    "distance": 1.5253045619377814,
+    "latitude": 45.439695,
+    "longitude": 4.3871779,
+    "tags": [ "Rock", "Pop" ],
+    "icon": {
+      "pink": "http://marker.com/icon_pink",
+      "black": "http://marker.com/icon_black",
+      "gray": "http://marker.com/icon_gray"
+    },
+    "cover":
+    {
+      "small_url": "http://cover.com/small",
+      "medium_url": "http://cover.com/medium",
+      "large_url": "http://cover.com/large"
+    },
+    "favorited": false,
+    "like_status": <"liked"\|"disliked"\|null>,
+    "customer":
+    {
+      "id": 5,
+      "name": "Customer 1",
+      "email": "customer1@example.com",
+      "phone": "0477329562",
+      "website": "http://example.com",
+      "address": "Saint-Etienne",
+      "latitude": 45.439695,
+      "longitude": 4.3871779,
+      "is_always_open": false,
+      "opening_time": `<opening-time> <Opening time_>`_,
+    },
+    "editorialist":
+    {
+      "name": "Editorialist",
+      "email": "editorialist@1d-lab.eu"
+    },
+    "capsule_items": [
+      {
+        "id": 1,
+        "position": 1,
+        "description": "Lorem ipsum dolor sin amet",
+        "resource": <resource-object>
+      }, {
+        "id": 2,
+        "position": 2,
+        "description": "Lorem ipsum dolor sin amet",
+        "resource": `<resource-object> <Resource object (capsule item)_>`_
+      }
+    ],
+  }
+
+- Détail de l'object `<opening-time> <Opening time_>`_
+- Détail de l'objet `<resource-object> <Resource object (capsule item)_>`_ (propriété d'un object ``capsule_item``) 
+
+
+
+Index des villes comportant des parcours
+----------------------------------------
+
+- **implémenté**
+
+Utilisé par l'écran "Activités" => "Parcours Thématiques", pour la selection d'un parcours
+CdC => "on peut modifier la ville de recherche parmi une liste de ville qui s’incrémente en fonction des parcours 
+enregistrés dans le back-office."
+
+Format GMaps.
+
+``GET /v2/journeys/cities``
+
+Réponse
+'''''''
+
+::
+
+  [{
+    "name": "Paris",
+    "geometry": {
+      "bounds": {
+        "northeast": {
+          "lat": 33.7383781,
+          "lng": -95.435455
+        },
+        "southwest": {
+          "lat": 33.6118529,
+          "lng": -95.62792789999999
+        }
+      },
+      "location": {
+        "lat": 33.6609389,
+        "lng": -95.55551299999999
+      },
+      "location_type": "APPROXIMATE"
+    },
+    "place_id": "ChIJD7fiBh9u5kcRYJSMaMOCCwQ",
+    "formatted_address": "Paris, France",
+    "types": [
+      "locality",
+      "political"
+    ]
+  }, {
+    "name": "Saint-Étienne",
+    "geometry": {
+      "bounds": {
+        "northeast": {
+          "lat": 45.476736,
+          "lng": 4.4888749
+        },
+        "southwest": {
+          "lat": 45.371484,
+          "lng": 4.2440541
+        }
+      },
+      "location": {
+        "lat": 45.439695,
+        "lng": 4.3871779
+      },
+      "location_type": "APPROXIMATE"
+    },
+    "place_id": "ChIJFeTPDf-r9UcRVldjh9uyMQY",
+    "formatted_address": "Saint-Étienne, France",
+    "types": [
+      "locality",
+      "political"
+    ]
+  }]
+
+
+Détails du format : https://developers.google.com/places/web-service/autocomplete
+
+Capsules
+========
+
+
+Index des capsules
+------------------
+
+- **implémenté**
+- La pagination dépend des paramètres de la requête. Le résultat est paginé sauf si ``radius`` est spécifié.
+
+Retourne une liste de capsules, triées par proximité avec l'utilisateur.
+
+⚠️ L'objet capsule dans une liste se voit agrémenté d'une icône à afficher dans le marker sur la carte.
+
+``GET /v2/capsules?lat={latitude}&long={longitude}&query={query}&scope={"journeys"|"capsules"}&radius={radius}&activity={activity}``
+
+Paramètres
+''''''''''
+
+========== ======== ========
+Nom        Type     Description  
+========== ======== ========
+lat        float    Latitude (position de l'utilisateur) 
+long       float    Longitude (position de l'utilisateur) 
+query      string   [Facultatif] Query de recherche (Cherche sur les champs titre, tags, et résumé des capsules) 
+scope      string   [Facultatif] Scope de rechercher (capsules, journeys). La valeur peut être ``capsules`` (par défaut) ou ``journeys``
+radius     integer  [Facultatif] Rayon de recherche en km 
+activity   string   [FACULTATIF] Filtre la liste renvoyée par activité (choix possibles : ``spectacle`` (spectacle), ``concert`` (concert), 
+                    ``expo`` (expo), ``festival`` (festival), ``cinema`` (cinéma), ``mediatheque`` (bibliothèque, médiathèque), ``librairie`` 
+                    (librairie), ``disquaire`` (disquaire), ``cafe-bar-resto`` (lieu ou manger / boire un verre)
+========== ======== ========
+
+
+Note:
+
+- La position de l'utilisateur est obligatoire
+- Lorsque ``scope`` vaut est défini à ``journeys``, seules les capsules qui **font partie d'un parcours** sont retournées.
+- Si le paramètre ``radius`` est fourni, les capsules situées dans des zones trop denses ne seront pas retournées, et à la place des 
+  objets clusters seront donnés. Dans ce cas, les résultats ne sont pas paginés.
+- Quand ``radius`` n'est pas fourni, le JSON retourné garde le même format (avec les propriétés ``capsules`` et ``clusters``), mais 
+  la propriété ``clusters`` n'est pas utilisée (le tableau sera toujours vide), et la pagination s'applique au tableau de la propriété
+  ``capsules``.
+
+
+Réponse
+'''''''
+
+::
+
+  {
+    "capsules": [
+      {
+        "id": 3,
+        "title": "Capsule 1",
+        "summary": "Lorem ipsum",
+        "address": "Saint-Etienne",
+        "phone": "0477329562",
+        "website": "http://example.com",
+        "distance": 1.5253045619377814,
+        "latitude": 45.439695,
+        "longitude": 4.3871779,
+        "customer": {
+          "name": "Le Fil",
+          "id": 4
+        },
+        "categories": ["Cinéma"],
+        "tags": [ "Rock", "Pop"],
+        "icon": {
+          "pink": "http://marker.com/icon_pink",
+          "black": "http://marker.com/icon_black",
+          "gray": "http://marker.com/icon_gray"
+        },
+        "cover": {
+          "small_url": "http://placehold.it/100",
+          "medium_url": "http://placehold.it/300",
+          "large_url": "http://placehold.it/600"
+        },
+        "resource_types": [ "video", "playlist" ],
+        "favorited": false,
+        "like_status": <"liked"|"disliked"|null>,
+        "journey": {
+          "id": 1,
+          "title": "Journey 1",
+          "summary": "Lorem ispum dolor",
+          "cover":
+          {
+            "small_url": "https://unsplash.it/170/65?random",
+            "medium_url": "https://unsplash.it/340/130?random",
+            "large_url": "https://unsplash.it/580/260?random"
+          },
+          "resource_types": ["video", "playlist"]
+        }
+      }, 
+      ...
+    ],
+    "clusters": [
+      {
+        "latitude": 48.856614,
+        "longitude": 2.3522219,
+        "radius": 15.4,
+        "nb_items": 12
+      }, {
+        "latitude": 48.8632114,
+        "longitude": 2.31122219,
+        "radius": 21.6,
+        "nb_items": 4
+      }
+    ]
+  }
+
+
+Note: le clustering est susceptible de passer côté front
+(https://developers.google.com/maps/documentation/javascript/marker-clustering).
+
+Détail d'une capsule
+--------------------
+
+- **Implémenté**
+
+Retourne une capsule en particulier
+
+``GET /v2/capsules/:id?lat={latitude}&long={longitude}``
+
+Paramètres
+''''''''''
+====== ====== =======
+Nom    Type   Description  
+====== ====== =======
+lat    float  Latitude de l'utisateur 
+long   float  Longitude de l'utilisateur 
+id     int    Identifiant de la capsule  
+====== ====== =======
+
+Note : La latitude et la longitude de l'utilisateur sont obligatoire, pour calculer la distance entre la capsule et l'utilisateur
+
+Réponse
+'''''''
+
+
+Status: 200 OK
+
+.. parsed-literal::
+
+  {
+    "id": 1,
+    "title": "Capsule 1",
+    "summary": "Lorem ispum",
+    "description": "Lorem ipsum dolor sin amet",
+    "address": "Saint-Etienne",
+    "phone": "0477329562",
+    "website": "http://example.com",
+    "is_always_open": false,
+    "opening_time": `<opening-time> <Opening time_>`_,
+    "distance": "3.0988493",
+    "latitude": 45.439695,
+    "longitude": 4.3871779,
+    "categories": ["Cinéma", "Exploration urbaine"],
+    "tags": ["Rock", "Pop"],
+    "resource_types": [ "video", "playlist" ],
+    "icon": {
+      "pink": "http://marker.com/icon_pink",
+      "black": "http://marker.com/icon_black",
+      "gray": "http://marker.com/icon_gray"
+    },
+    "cover": {
+      "small_url": "http://cover.com/small",
+      "medium_url": "http://cover.com/medium",
+      "large_url": "http://cover.com/large"
+    },
+    "capsule_items": [
+      {
+        "id": 1,
+        "position": 1,
+        "description": "Lorem ipsum dolor sin amet",
+        "resource": <resource-object>
+      }, {
+        "id": 2,
+        "position": 2,
+        "description": "Lorem ipsum dolor sin amet",
+        "resource": `<resource-object> <Resource object (capsule item)_>`_
+      }
+    ],
+    "favorited": false,
+    "like_status": <"liked"\|"disliked"\|null>,
+    "customer": {
+      "id": 1,
+      "name": "Customer 1",
+      "email": "customer1@example.com",
+      "phone": "0477329562",
+      "website": "http://example.com",
+      "address": "Saint-Etienne",
+      "latitude": 45.439695,
+      "longitude": 4.3871779,
+      "is_always_open": false,
+      "opening_time": `<opening-time> <Opening time_>`_
+    },
+    "editorialist": {
+      "name": "Kévin Chavanne",
+      "email": "kevin.chavanne@gmail.com"
+    },
+    "seven_days_events": [
+      `<event> <Event_>`_,
+      ...
+    ],
+    "journey": {    /* Can be null if not part of a journey \*/
+      "id": 15,
+      "title": "mon parcours",
+      "editorialist": {
+        "name": "William",
+        "email": "william@1d-lab.eu"
+      },
+      "cover": {
+        "small_url": "http://cover.com/small",
+        "medium_url": "http://cover.com/medium",
+        "large_url": "http://cover.com/large"
+      },  
+      "nb_capsules": 6,
+      "city": {
+        "name": "Paris",
+        "formatted_address": "Paris, France",
+        "place_id": "ChIJD7fiBh9u5kcRYJSMaMOCCwQ"
+      }
+    }
+  }
+
+
+- Détail de l'objet `<resource-object> <Resource object (capsule item)_>`_ (propriété d'un object ``capsule_item``) 
+- Détail de l'object `<opening-time> <Opening time_>`_
+- Détail de l'object `<event> <Event_>`_
+
+
+Tracks
+======
+
+Obtenir une liste de tracks
+---------------------------
+
+::
+
+  GET /v2/tracks
+
+  {
+    "track_ids": [<id1>, <id2>, ...]
+  }
+
+
+Paramètres
+''''''''''
+
+========== ====== ============ 
+Nom        Type   Description  
+========== ====== ============ 
+track_ids  array  Liste des IDs des tracks à recevoir
+========== ====== ============ 
+
+
+Réponse
+'''''''
+
+.. parsed-literal::
+
+
+  [
+    `<track> <Track_>`_,
+    ...
+  ]
+
+Questions (profiling)
+=====================
+
+Récupérer la liste des questions auxquelles l'utilisateur a répondu
+-------------------------------------------------------------------
+
+``GET /v2/profiling/users_answers``
+
+::
+
+  [
+     {
+        question:
+        {
+            id: 2,
+            label: "Tu aimes les films de gladiateurs ?",
+            multiple: false,
+            question_type: "TrueFalse",
+            "illustration": {
+              "small_url": "http://assets-staging.divercities.eu/divercities/questions/2/small_260.jpeg",
+              "medium_url": "http://assets-staging.divercities.eu/divercities/questions/2/medium_260.jpeg",
+              "large_url": "http://assets-staging.divercities.eu/divercities/questions/2/large_260.jpeg"
+            },
+            answers: [
+                {
+                    id: 3,
+                    label: "Oui",
+                    value: true
+                },
+                {
+                    id: 4,
+                    label: "Non",
+                    value: false
+                }
+            ]
+        },
+        answer_ids: [4]
+     },
+     {
+        question:
+        {
+            id: 4,
+            label: "Tu aimes la ouich lorraine ?",
+            multiple: false,
+            question_type: "TrueFalse",
+            "illustration": {
+              "small_url": "http://assets-staging.divercities.eu/divercities/questions/4/small_260.jpeg",
+              "medium_url": "http://assets-staging.divercities.eu/divercities/questions/4/medium_260.jpeg",
+              "large_url": "http://assets-staging.divercities.eu/divercities/questions/4/large_260.jpeg"
+            },
+            answers: [
+                {
+                    id: 7,
+                    label: "Oui",
+                    value: true
+                },
+                {
+                    id: 8,
+                    label: "Non",
+                    value: false
+                }
+            ]
+        },
+        answer_ids: [8]
+     }
+  ]
+
+
+Modifier une réponse
+--------------------
+
+::
+
+  PUT /v2/profiling/users_answers/:question_id
+
+  {
+     answer: {
+       question_id: 4,
+       answer_ids: [7]
+     }
+  }
+
+Note: passer le `question ID` en paramètre (4 dans l'exemple) et en argument.
+
+Likes/Dislikes
+==============
+
+- **implémenté**
+
+Contrairement à la V1, la resource sur laquelle s'applique les actions (création et suppression de like et dislike) est indiquée
+dans le chemin du WS. Ainsi la notion de ``like_id`` n'est plus utilisée. 
+
+Pour tous les endpoints ci dessous : 
+
+- ``:resource_type`` : peut valoir ``"capsules"``, ``"capsule_item"``, ``"journeys"`` ou ``"tracks"``
+- ``:resource_id`` est l'ID de la resource sur laquelle il faut appliquer le like/dislike
+ 
+
+Créer un like
+-------------
+
+``POST /v2/:resource_type/:resource_id/like``
+
+Supprime le dislike associé à la resource s'il existe.
+
+Réponse
+'''''''
+
+::
+
+  201 Created
+  
+  {
+    "id": 318,
+    "resource_type": "Divercities::Capsule",
+    "resource_id": 3,
+    "created_at": "2016-11-16T11:58:37+01:00",
+    "updated_at": "2016-11-16T11:58:37+01:00"
+  }
+
+
+Supprimer un like
+-----------------
+
+``DELETE /v2/:resource_type/:resource_id/like``
+
+Créer un dislike
+----------------
+
+``POST /v2/:resource_type/:resource_id/dislike``
+
+Supprime le like associé à la resource s'il existe.
+
+Réponse
+'''''''
+
+::
+
+  201 Created
+  
+  {
+    "id": 318,
+    "resource_type": "Divercities::Capsule",
+    "resource_id": 3,
+    "created_at": "2016-11-16T11:58:37+01:00",
+    "updated_at": "2016-11-16T11:58:37+01:00"
+  }
+
+
+Supprimer un dislike
+--------------------
+
+``DELETE /v2/:resource_type/:resource_id/dislike``
+
+Données transverses
+===================
+
+Resource object (capsule item)
+------------------------------
+
+
+Dans le cadre d'un object `capsule_item` : 
+
+::
+
+  {
+    "id": 5,
+    "position": 5,
+    "description": "Lorem ipsum dolor sin amet",
+    "resource": <resource-object>,
+  }
+
+``<resource-object>`` peut représenter plusieurs types de resources, décrites ci dessous.
+
+.. contents:: 
+  :backlinks: none
+  :local:
+
+
+Un contenu provenant d'1D touch
+'''''''''''''''''''''''''''''''
+ 
+
+Pour le moment, ca ne peut être qu'une playlist. Dans ce cas là, le champ ``provider`` vaudra ``1D touch``, et le champ ``resource_type`` vaudra ``playlist``. Exemple : 
+
+Playlist
+~~~~~~~~
+
+.. parsed-literal::
+
+  {
+    "id": 10444,
+    "resource_type": "playlist",
+    "provider": "1D touch",
+    "title": "Playlist 1",
+    "cover":
+    {
+      "small_url": "http://placehold.it/100",
+      "medium_url": "http://placehold.it/300",
+      "large_url": "http://placehold.it/600"
+    },
+    "track_count": 1,
+    "tracks": [
+      `<track> <Track_>`_,
+      ...
+  }
+  
+
+
+Contenu provenant de l'extérieur
+''''''''''''''''''''''''''''''''
+
+Dans ce cas là, le champ ``provider`` vaudra ``Other``, et le champ ``resource_type`` prendra une valeur parmis : ``article``, ``book``, ``comic``, ``music``, ``photography``, ``podcast``, ``video``, ``video_game``. Voila à quoi ressemblent ces resources : 
+  
+
+Un article
+~~~~~~~~~~
+
+::
+
+  {
+    "id": 390,
+    "resource_type": "article",
+    "provider": "Other",
+    "url": "http://api.divercities.eu/divercities/external_resources/139?token=LpPGBPjHGoQ3g9ufUdxh",
+    "cover": {
+      "small_url": "https://unsplash.it/170/65?random",
+      "medium_url": "https://unsplash.it/340/130?random",
+      "large_url": "https://unsplash.it/580/260?random"
+    },
+    "title": "Les Grands Voisins, un village utopique en plein Paris",
+    "host": "www.streetpress.com",
+    "author": "Denis Meyer"
+  }
+
+  
+Un livre
+~~~~~~~~
+
+::
+
+
+ {
+   "id": 391,
+   "resource_type": "book",
+   "provider": "Other",
+   "url": "http://api.divercities.eu/divercities/external_resources/139?token=LpPGBPjHGoQ3g9ufUdxh",
+   over": {
+     "small_url": "https://unsplash.it/170/65?random",
+     "medium_url": "https://unsplash.it/340/130?random",
+     "large_url": "https://unsplash.it/580/260?random"
+   },
+   "title": "Le Détour de France – Une école buissonnière",
+   "host": "editions.hyperville.fr",
+   "author": "Collectif Etc"
+ }
+
+  
+Une BD / Un Manga
+~~~~~~~~~~~~~~~~~
+
+::
+
+ {
+   "id": 391,
+   "resource_type": "comic",
+   "provider": "Other",
+   "url": "http://api.divercities.eu/divercities/external_resources/139?token=LpPGBPjHGoQ3g9ufUdxh",
+   "cover": {
+     "small_url": "https://unsplash.it/170/65?random",
+     "medium_url": "https://unsplash.it/340/130?random",
+     "large_url": "https://unsplash.it/580/260?random"
+   },
+   "title": "Lorem ispum",
+   "host": "foo.bar",
+   "author": "John Doe"
+ }
+
+  
+Une Musique
+~~~~~~~~~~~
+
+::
+
+ {
+   "id": 401,
+   "resource_type": "music",
+   "provider": "Other",
+   "url": "http://api.divercities.eu/divercities/external_resources/139?token=LpPGBPjHGoQ3g9ufUdxh",
+   "cover": {
+     "small_url": "https://unsplash.it/170/65?random",
+     "medium_url": "https://unsplash.it/340/130?random",
+     "large_url": "https://unsplash.it/580/260?random"
+   },
+   "title": "Чадах (Chadakh)",
+   "host": "soundcloud.com",
+   "duration": {
+     "iso_8601": "PT4M4S",
+     "seconds": 244,
+     "human": "4:04"
+   },
+   "author": "KHNG KHAN",
+   "download_url": "http://api.divercities.eu/divercities/external_resource/139/dl?token=LpPGBPjHGoQ3g9ufUdxh"
+ }
+
+  
+Une Photographie
+~~~~~~~~~~~~~~~~
+
+::
+
+ {
+   "id": 391,
+   "resource_type": "photography",
+   "provider": "Other",
+   "url": "http://api.divercities.eu/divercities/external_resources/139?token=LpPGBPjHGoQ3g9ufUdxh",
+   "cover": {
+     "small_url": "https://unsplash.it/170/65?random",
+     "medium_url": "https://unsplash.it/340/130?random",
+     "large_url": "https://unsplash.it/580/260?random"
+   },
+   "title": "Lorem ispum",
+   "host": "foo.bar",
+   "author": "John Doe"
+ }
+
+  
+Un Podcast
+~~~~~~~~~~
+
+::
+
+ {
+   "id": 392,
+   "resource_type": "podcast",
+   "provider": "Other",
+   "url": "http://api.divercities.eu/divercities/external_resources/139?token=LpPGBPjHGoQ3g9ufUdxh",
+   "cover": {
+     "small_url": "https://unsplash.it/170/65?random",
+     "medium_url": "https://unsplash.it/340/130?random",
+     "large_url": "https://unsplash.it/580/260?random"
+   },
+   "title": "Les Grands Voisins invités de Trottoir d'à côté",
+   "host": "trottoir-dacote.fr",
+   "duration": {
+     "iso_8601": "PT1H6M15S",
+     "seconds": 3975,
+     "human": "6:15"
+   },
+   "podcast_name": "Trottoir d'à côté",
+   "author": "",
+   "download_url": "http://api.divercities.eu/divercities/external_resource/139/dl?token=LpPGBPjHGoQ3g9ufUdxh"
+ }
+
+  
+Une vidéo
+~~~~~~~~~
+
+::
+
+ {
+   "id": 387,
+   "resource_type": "video",
+   "provider": "Other",
+   "url": "http://api.divercities.eu/divercities/external_resources/139?token=LpPGBPjHGoQ3g9ufUdxh",
+   "cover": {
+     "small_url": "https://unsplash.it/170/65?random",
+     "medium_url": "https://unsplash.it/340/130?random",
+     "large_url": "https://unsplash.it/580/260?random"
+   },
+   "title": "Les Grands Voisins",
+   "host": "www.youtube.com",
+   "duration": {
+     "iso_8601": "PT3M50S",
+     "seconds": 230,
+     "human": "3:50"
+   },
+   "author": "urbaparis",
+   "download_url": "http://api.divercities.eu/divercities/external_resource/139/dl?token=LpPGBPjHGoQ3g9ufUdxh"
+ }
+
+  
+Un Jeux vidéo
+~~~~~~~~~~~~~
+
+::
+
+ {
+   "id": 391,
+   "resource_type": "video_game",
+   "provider": "Other",
+   "url": "http://api.divercities.eu/divercities/external_resources/139?token=LpPGBPjHGoQ3g9ufUdxh",
+   "cover": {
+     "small_url": "https://unsplash.it/170/65?random",
+     "medium_url": "https://unsplash.it/340/130?random",
+     "large_url": "https://unsplash.it/580/260?random"
+   },
+   "title": "Lorem ispum",
+   "host": "foo.bar",
+   "author": "John Doe"
+ }
+
+
+
+Notes : 
+'''''''
+
+- Lorsque le contenu provient d'1D touch (``provider='1D touch'`` -> une playlist donc), vous devez lire le contenu dans le player côté mobile
+- Lorsque le contenu ne provient pas d'1D touch (``provider='Other'``), vous devez ouvrir l'url correspondant dans une webview
+- Vous devez utiliser le champ ``resource_type`` pour spécifier l'icône à afficher sur l'illustration
+- Le champ ``download_url`` peut être ``null``. Dans ce cas, l'item n'est pas disponible au téléchargement.
+
+
+
+Opening time
+------------
+
+Cet object représente des horaires d'ouverture. Le format est directement repris de l'API facebook. Voir la définition
+ici https://developers.facebook.com/docs/graph-api/reference/page (dans le tableau "Fields", la ligne "hours").
+
+::
+
+  {
+    "wed_1_open": "08:00",
+    "wed_1_close": "12:00",
+    "wed_2_open": "15:00",
+    "wed_2_close": "18:00",
+    "thu_1_open": "08:00",
+    "thu_1_close": "12:00",
+    "thu_2_open": "14:00",
+    "thu_2_close": "18:00",
+    "fri_1_open": "12:00",
+    "fri_1_close": "14:00",
+    "sat_1_open": "15:00",
+    "sat_1_close": "18:00"
+  }
+
+
+- Chaque journée peut avoir jusqu'à deux plages horaires définies (dans l'exemple ci dessus, mercredi et jeudi).
+- Dans le cas d'ouverture nocture l'un lieu, l'horaire de fermeture du lendemain est indiquée le même jour que l'horaire
+  d'ouverture. Exemple avec une ouverture dans la nuit du lundi au mardi, entre 21h et 3h :
+
+  ::
+
+    {
+      "mon_1_open": "21:00",
+      "mon_1_close": "03:00"
+    }
+
+
+Event
+-----
+
+Un évènement facebook.
+
+::
+
+    {
+      "id": 112, 
+      "name": "Mon concert",
+      "description": "Un concert organisé dans mon lieu",
+      "category": "",
+      "address":  "Paris",
+      "start_time": "2016-10-18T21:00:00+02:00",
+      "end_time": "2016-10-19T03:00:00+02:00",
+      "distance": 1.5253045619377814,
+      "latitude": 45.439695,
+      "longitude": 4.3871779,
+      "cover": {
+        "small_url": "http://cover.com/small",
+        "medium_url": "http://cover.com/medium",
+        "large_url": "http://cover.com/large"
+      },
+      "url": "https://www.facebook.com/events/1122"
+    }
+
+
+Track
+-----
+
+Une piste musicale issue de 1dtouch
+
+::
+
+  {
+      "id": 709377,
+      "title": "La chanson de Prévert (Orch. Alain Goraguer)",
+      "duration":
+      {
+        "iso_8601": "PT00H03M02S",
+        "seconds": 182,
+        "human": "3:02"
+      },
+      "track_number": 8,
+      "explicit": false,
+      "high_bitrate_url": "/divercities/tracks/709377/high",
+      "low_bitrate_url": "/divercities/tracks/709377/low",
+      "like_status": <"liked"|"disliked"|null>,
+      "artists": [
+        "Nilco"
+      ],
+      "cover":
+      {
+        "small_url": "http://play-assets-production.1dtouch.com/cargo/small_3220017796247.jpg",
+        "medium_url": "http://play-assets-production.1dtouch.com/cargo/medium_3220017796247.jpg",
+        "large_url": "http://play-assets-production.1dtouch.com/cargo/large_3220017796247.jpg"
+      }
+
+  } 
