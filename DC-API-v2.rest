@@ -19,7 +19,7 @@ Créer un utilisateur via le formulaire d'inscription
 
 Retourne le nouvel utilisateur créé, ou la liste des erreurs le cas échéant
 
-``POST /users``
+``POST /v2/users``
 
 Paramètres
 ''''''''''
@@ -85,7 +85,7 @@ Facebook
 
 ::
 
-  POST /v1/oauth/facebook
+  POST /v2/oauth/facebook
   
   {
       "brand": {
@@ -105,7 +105,7 @@ Deezer
 
 ::
 
-  POST /v1/oauth/deezer
+  POST /v2/oauth/deezer
   
   {
       "brand": {
@@ -125,7 +125,7 @@ Spotify
 
 ::
 
-  POST /v1/oauth/spotify
+  POST /v2/oauth/spotify
   
   {
       "brand": {
@@ -145,7 +145,7 @@ Soundcloud
 
 ::
 
-  POST /v1/oauth/soundcloud
+  POST /v2/oauth/soundcloud
   
   {
     "brand": {
@@ -165,7 +165,7 @@ Soundcloud
 
 ::
 
-  POST /v1/oauth/onedtouch
+  POST /v2/oauth/onedtouch
   
   {
     "brand": {
@@ -223,7 +223,7 @@ Créer un compte utilisateur guest
 
 Retourne le nouvel utilisateur créé, ou la liste des erreurs le cas échéant
 
-``POST /users``
+``POST /v2/users``
 
 Paramètres
 ''''''''''
