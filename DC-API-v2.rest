@@ -48,7 +48,8 @@ Dans le cas où les paramètres sont valides
     "name":"{nom utilisateur}",
     "email":"{email utilisateur}",
     "authentication_token":"{token d'authentification}",
-    "uuid":"{uuid utilisateur}"
+    "uuid":"{uuid utilisateur}",
+    "guest_account": false
   }
 
 **Le token d'authentification et l'uuid de l'utilisateur sont à garder en local storage de l'app mobile, ils doivent être renvoyés dans les headers de chaque requête pour authentifier l'utilisateur**. 
