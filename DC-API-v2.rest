@@ -183,14 +183,6 @@ Soundcloud
 Paramètres
 ''''''''''
 
-| Nom | Type | Description  |
-| ------ | ------ | ----- |
-|  user[email]  |  string  |  Email de l'utisateur  |
-|  user[pseudo]  |  string  |  Nom / Pseudo de l'utilisateur  |
-|  user[access_token]  |  string  |  Facebook access token  |
-|  user[authorization_token]  |  string  |  Facebook authorization token  |
-|  brand[uuid]  |  string  |  Identifiant de la marque  |
-
 ==================== =========== ============
 Nom                  Type        Description 
 ==================== =========== ============
@@ -216,7 +208,8 @@ Réponse
       "name":"{nom utilisateur}",
       "email":"{email utilisateur}",
       "authentication_token":"{token d'authentification}",
-      "uuid":"{uuid utilisateur}"
+      "uuid":"{uuid utilisateur}",
+      "guest_account": false
     }
 
 - Dans le cas où les paramètres sont invalides
@@ -224,6 +217,41 @@ Réponse
   ::
   
     400 Bad Request
+
+Créer un compte utilisateur guest
+---------------------------------
+
+Retourne le nouvel utilisateur créé, ou la liste des erreurs le cas échéant
+
+``POST /users``
+
+Paramètres
+''''''''''
+
+==================== =========== ============
+Nom                  Type        Description 
+==================== =========== ============
+guest_account        boolean     Toujours ``true``. Créée un compte guest. Voir `Gérer des utilisateurs en mode guest`_
+brand[uuid]          string      Identifiant de la marque (Dans notre cas, l'identifiant de Divercities - vous sera transmit plus tard - ) 
+==================== =========== ============
+
+Réponse
+'''''''
+
+Dans le cas où les paramètres sont valides
+
+:: 
+
+  201 Created
+  
+  {
+    "name":"{nom utilisateur}",
+    "email":"{email utilisateur}",
+    "authentication_token":"{token d'authentification}",
+    "uuid":"{uuid utilisateur}",
+    "guest_account": true
+  }
+
 
 Sessions
 ========
@@ -246,6 +274,19 @@ Le token uuid est re généré lors de la création d'une nouvelle session.
 
 
 Note : Les headers d'authentification ne sont évidemment pas nécessaire pour cette requte.
+
+
+Créer une session pour un compte guest
+--------------------------------------
+
+::
+
+  POST /v2/session
+  
+  {
+      "email": "ym9uam91cgo@divercities-guest.1d-lab.eu"
+  }
+
 
 Réponse
 '''''''
@@ -1747,4 +1788,29 @@ Une piste musicale issue de 1dtouch
   } 
 
 
+
+Gérer des utilisateurs en mode guest
+====================================
+
+Afin de pouvoir persister les données d'un utilisateur (favoris, etc.), on utilise un compte guest créé de façon
+transparente du point de vue de l'utilisateur.
+
+À l'ouverture de l'app, s'il n'y a pas de compte guest en mémoire, il faut créer un compte guest : voir `Créer un compte utilisateur guest`_
+
+Un compte guest est créé, il a les caractéristiques suivantes :
+
+ - le nom et l'email sont attribué aléatoirement. À utiliser pour gérer les sessions avec le compte guest
+ - un authentication_token et un uuid comme les comptes habituels
+
+L'app doit garder les infos liées au compte guest en mémoire pour qu'à chaque utilisation de l'app sans connexion, le même compte 
+guest soit utilisé. Les appels à l'API se font comme avec un compte normal, en utilisant l'authentication_token et l'uuid associés
+au compte guest.
+
+En cas de tokens invalidés (ne devrait pas arriver), de nouveau tokens peuvent être obtenu, voir : `Créer une session pour un compte guest`_
+
+
+Lors de la création d'un compte réel (via le formulaire, ou via oauth), il faut préciser que le nouveau compte 
+doit hériter du compte guest. Voir `Créer un utilisateur via le formulaire d'inscription`_ et
+`Créer un utilisateur ou connecter un utilisateur existant via Oauth`_. Le nouveau compte récupère les données du compte guest et le compte guest
+est supprimé.
 
