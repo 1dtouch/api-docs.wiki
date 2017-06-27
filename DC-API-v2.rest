@@ -49,7 +49,7 @@ Dans le cas où les paramètres sont valides
     "email":"{email utilisateur}",
     "authentication_token":"{token d'authentification}",
     "uuid":"{uuid utilisateur}",
-    "guest_account": false
+    "guest_account": false,
   }
 
 **Le token d'authentification et l'uuid de l'utilisateur sont à garder en local storage de l'app mobile, ils doivent être renvoyés dans les headers de chaque requête pour authentifier l'utilisateur**. 
@@ -210,8 +210,12 @@ Réponse
       "email":"{email utilisateur}",
       "authentication_token":"{token d'authentification}",
       "uuid":"{uuid utilisateur}",
+      "user_new": <true|false>,
       "guest_account": false
     }
+ 
+  - ``user_new``: ``true`` si un nouveau compte utilisateur a été créé. ``false`` si le compte utilisateur existait déjà (mais 
+    la connection oauth a été rajouté dans le paramètres du compte).
 
 - Dans le cas où les paramètres sont invalides
 
