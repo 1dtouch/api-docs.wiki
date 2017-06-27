@@ -11,6 +11,152 @@ De manière générale, l'api renvoie le contenu en fonction du header fourni lo
 
 ``Accept-Language: fr-FR;q=1, nl-FR;q=0.9, en-FR;q=0.8, en-GB;q=0.7, de-DE;q=0.6``
 
+Users
+=====
+
+Créer un utilisateur via le formulaire d'inscription
+----------------------------------------------------
+
+Retourne le nouvel utilisateur créé, ou la liste des erreurs le cas échéant
+
+``POST /users``
+
+Paramètres
+''''''''''
+
+==================== =========== ============
+Nom                  Type        Description 
+==================== =========== ============
+user[email]          string      Email de l'utisateur  
+user[password]       string      Mot de passe de l'utilisateur (min 6 caractères)  
+user[name]           string      Nom / Pseudo de l'utilisateur  
+guest_account_email  string      [Optionnel] Pour rattacher le nouveau compte à un compte guest. Les données attachées au compte guest seront
+                                 transférées au nouveau compte. Le compte guest n'existera plus.
+brand[uuid]          string      Identifiant de la marque (Dans notre cas, l'identifiant de Divercities - vous sera transmit plus tard - ) 
+==================== =========== ============
+
+Réponse
+'''''''
+
+Dans le cas où les paramètres sont valides
+
+:: 
+
+  201 Created
+  
+  {
+    "name":"{nom utilisateur}",
+    "email":"{email utilisateur}",
+    "authentication_token":"{token d'authentification}",
+    "uuid":"{uuid utilisateur}"
+  }
+
+**Le token d'authentification et l'uuid de l'utilisateur sont à garder en local storage de l'app mobile, ils doivent être renvoyés dans les headers de chaque requête pour authentifier l'utilisateur**. 
+
+Dans le cas ou un / plusieurs champs ne sont pas valides ou pas disponibles (email déjà utilisé par exemple), l'api renvoie un json contenant des erreurs pour chacune des règles de validation erronées :
+
+::
+
+  400 Bad request
+  
+  {
+    "errors": {
+      "name": "doit être repli(e) | n'est pas disponible",
+      "brand": "doit être rempli(e)",
+      "email": "n'est pas valide | doit être rempli(e) | n'est pas disponible",
+      "password": "doit être rempli(e) | est trop court (au moins 6 caractères)"
+    }
+  }
+
+L'équivalent anglais est renvoyé dans le cas d'une locale `en`.
+
+
+Sessions
+========
+
+Créer une session
+-----------------
+
+Retourne l'object utilisateur loggé si ses login / pass sont corrects, qui contient
+entre autres les tokens d'identification. 
+Le token uuid est re généré lors de la création d'une nouvelle session.
+
+::
+
+  POST /v2/session
+  
+  {
+      "email": "john@doe.fr",
+      "password": "secret"
+  }
+
+
+Note : Les headers d'authentification ne sont évidemment pas nécessaire pour cette requte.
+
+Réponse
+'''''''
+
+* Dans le cas ou les credentials fournit sont valides
+
+
+::
+
+  201 Created
+  
+  {
+          "id": 12,
+          "name": "John Doe",
+          "email": "john@doe.fr",
+          "authentication_token": "token",
+          "uuid": "uuid",
+          "primary_level": "admin",
+          "guest_account": <true|false>
+  }
+
+* Dans le cas ou ils ne sont pas valides
+
+::
+
+  401 Unauthorized
+
+
+Me
+==
+
+Voir mon profil
+---------------
+
+::
+
+  GET /v2/me
+
+
+::
+
+  200 Ok
+  
+  {
+    "name":"John Doe",
+    "email":"john@doe.com",
+    "authentication_token":"token d'authentification",
+    "uuid":"uuid utilisateur",
+    "last_capsules_visited": [
+      <capsule_object>,
+      <capsule_object>
+    ],
+    "picture": {
+      "small_url": "http//foo.bar/small",
+      "medium_url": "http//foo.bar/medium",
+      "large_url": "http//foo.bar/large"
+    },
+    "guest_account": <false|true>
+  }
+
+- ``guest_account`` : reflects if this is an anonymous account used for a guest user. In this case, ``email`` and ``name``
+  are random values. These values can still be used with the ``/sessions`` endpoint in order to get authentication tokens
+  for this guest account.
+
+
 
 Favoris Divercities
 ===================
