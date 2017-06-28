@@ -81,6 +81,9 @@ est identifié par son email.
 Si l'utilisateur existe déjà (vérifié via l'email), son compte est connecté avec le service concerné. Sinon
 un compte user connecté est créé. 
 
+Si ``guest_account_email`` est spécifié dans la requête, et qu'un nouveau compte est créé par la requête, alors ce nouveau
+compte héritera des données du compte guest spécifié. Le compte guest sera supprimé.
+
 Facebook
 ''''''''
 
