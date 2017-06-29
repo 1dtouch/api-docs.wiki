@@ -33,7 +33,28 @@ user[name]           string      Nom / Pseudo de l'utilisateur
 guest_account_email  string      [Optionnel] Pour rattacher le nouveau compte à un compte guest. Les données attachées au compte guest seront
                                  transférées au nouveau compte. Le compte guest n'existera plus.
 brand[uuid]          string      Identifiant de la marque (Dans notre cas, l'identifiant de Divercities - vous sera transmit plus tard - ) 
+lat                  float       Latitude de l'utilisateur 
+long                 float       Longitude de l'utilisateur 
 ==================== =========== ============
+
+Exemple : 
+
+::
+
+  {
+    "user": {
+      "email": "quentin.richaud@1d-lab.eu",
+      "password": "secret",
+      "name": "Quentin Richaud",
+    },
+    "brand": {
+      "uuid": "xxxxx-xxxx" 
+    },
+    "guest_account_email: "xxx-yyy@guest.divercities.eu",
+    "lat": <lat>,
+    "long": <long>
+  }
+
 
 Réponse
 '''''''
@@ -101,7 +122,9 @@ Facebook
           "access_token": "Foo", 
           "authorization_token": "Bar"
       },
-      "guest_account_email": "ym9uam91cgo@divercities-guest.1d-lab.eu"
+      "guest_account_email": "ym9uam91cgo@divercities-guest.1d-lab.eu",
+      "lat": <lat>,
+      "long": <long>
   }
 
 Deezer
@@ -121,7 +144,9 @@ Deezer
           "access_token": "Foo", 
           "authorization_token": "Bar"
       },
-      "guest_account_email": "ym9uam91cgo@divercities-guest.1d-lab.eu"
+      "guest_account_email": "ym9uam91cgo@divercities-guest.1d-lab.eu",
+      "lat": <lat>,
+      "long": <long>
   }
 
 Spotify
@@ -141,7 +166,9 @@ Spotify
           "access_token": "Foo", 
           "authorization_token": "Bar"
       },
-      "guest_account_email": "ym9uam91cgo@divercities-guest.1d-lab.eu"
+      "guest_account_email": "ym9uam91cgo@divercities-guest.1d-lab.eu",
+      "lat": <lat>,
+      "long": <long>
   }
 
 Soundcloud
@@ -161,7 +188,9 @@ Soundcloud
       "access_token": "Foo", 
       "authorization_token": "Bar"
     }
-    "guest_account_email": "ym9uam91cgo@divercities-guest.1d-lab.eu"
+    "guest_account_email": "ym9uam91cgo@divercities-guest.1d-lab.eu",
+    "lat": <lat>,
+    "long": <long>
   }
 
 1D touch
@@ -181,7 +210,9 @@ Soundcloud
       "access_token": "Foo", 
       "authorization_token": "Bar"
     }
-    "guest_account_email": "ym9uam91cgo@divercities-guest.1d-lab.eu"
+    "guest_account_email": "ym9uam91cgo@divercities-guest.1d-lab.eu",
+    "lat": <lat>,
+    "long": <long>
   }
 
 Paramètres
@@ -197,6 +228,8 @@ user[access_token]   string      Token oauth du service concerné
 guest_account_email  string      [Optionnel] Pour rattacher le nouveau compte à un compte guest. Les données attachées au compte guest seront
                                  transférées au nouveau compte. Le compte guest n'existera plus.
 brand[uuid]          string      Identifiant de la marque (Dans notre cas, l'identifiant de Divercities - vous sera transmit plus tard - ) 
+lat                  float       Latitude de l'utilisateur 
+long                 float       Longitude de l'utilisateur 
 ==================== =========== ============
 
 Réponse
@@ -241,7 +274,22 @@ Nom                  Type        Description
 ==================== =========== ============
 guest_account        boolean     Toujours ``true``. Créée un compte guest. Voir `Gérer des utilisateurs en mode guest`_
 brand[uuid]          string      Identifiant de la marque (Dans notre cas, l'identifiant de Divercities - vous sera transmit plus tard - ) 
+lat                  float       Latitude de l'utilisateur 
+long                 float       Longitude de l'utilisateur 
 ==================== =========== ============
+
+Exemple : 
+
+::
+
+  {
+    "guest_account": true,
+    "brand": {
+      "uuid": "xxxxx-xxxx" 
+    },
+    "lat": <lat>,
+    "long": <long>
+  }
 
 Réponse
 '''''''
@@ -277,7 +325,9 @@ Le token uuid est re généré lors de la création d'une nouvelle session.
   
   {
       "email": "john@doe.fr",
-      "password": "secret"
+      "password": "secret",
+      "lat": <lat>,
+      "long": <long>
   }
 
 
@@ -292,7 +342,9 @@ Créer une session pour un compte guest
   POST /v2/session
   
   {
-      "email": "ym9uam91cgo@divercities-guest.1d-lab.eu"
+      "email": "ym9uam91cgo@divercities-guest.1d-lab.eu",
+      "lat": <lat>,
+      "long": <long>
   }
 
 
@@ -327,7 +379,7 @@ Détruire une session
 
 ::
 
-  DELETE /v2/session
+  DELETE /v2/session?lat={lat}&long={long}
 
 Réponse
 '''''''
@@ -347,7 +399,7 @@ Voir mon profil
 
 ::
 
-  GET /v2/me
+  GET /v2/me?lat={lat}&long={long}
 
 
 ::
@@ -498,7 +550,9 @@ Requête
   PATCH /v2/favorites/6
 
   {
-    position: 1
+    "position": 1,
+    "lat": <lat>,
+    "long": <long>
   }
 
 Cette requête place le favori dont le ``favorite_id`` vaut 6 en deuxième position.
@@ -613,7 +667,7 @@ utilisé par l'écran *Favoris > 1D touch*
 
 - **implémenté**
 
-``GET /v2/favorites/1dtouch/myfavorites``
+``GET /v2/favorites/1dtouch/myfavorites?lat={lat}&long={long}``
 
 Les objets renvoyés dans la réponse suivent le format décrit ci-dessus, avec deux propriétés supplémentaires : 
   
@@ -648,7 +702,7 @@ utilisé par l'écran *Favoris > Mon lieu*
 
 - **implémenté**
 
-``GET /v2/favorites/1dtouch/myplace``
+``GET /v2/favorites/1dtouch/myplace?lat={lat}&long={long}``
 
 
 Index de *La réserve*
@@ -658,7 +712,7 @@ utilisé par l'écran *Favoris > La réserve*
 
 - **implémenté**
 
-``GET /v2/favorites/1dtouch/storeroom``
+``GET /v2/favorites/1dtouch/storeroom?lat={lat}&long={long}``
 
 
 Réordonner des favoris
@@ -680,7 +734,9 @@ Requête
   PATCH /v2/favorites/1dtouch/myfavorites/6
 
   {
-    position: 1
+    "position": 1,
+    "lat": <lat>,
+    "long": <long>
   }
 
 Cette requête place le favori dont le ``favorite_id`` vaut 6 en deuxième position.
@@ -696,7 +752,7 @@ Liste des tracks d'un favori 1D touch
 Retourne la liste des tracks d'un favori 1D touch.
 Utiliser les champs `type` et `id` du favoris pour réaliser la requête
 
-``GET /v2/favorites/1dtouch/:type/:id/tracks``
+``GET /v2/favorites/1dtouch/:type/:id/tracks?lat={lat}&long={long}``
 
 Réponse
 '''''''
@@ -726,7 +782,9 @@ Requête
   POST /v2/share/:service
 
   {
-    track_ids: [136, 18766]
+    "track_ids": [136, 18766],
+    "lat": <lat>,
+    "long": <long>
   }
 
 
@@ -972,7 +1030,7 @@ enregistrés dans le back-office."
 
 Format GMaps.
 
-``GET /v2/journeys/cities``
+``GET /v2/journeys/cities?lat={lat}&long={long}``
 
 Réponse
 '''''''
@@ -1273,7 +1331,7 @@ Obtenir une liste de tracks
 
 ::
 
-  GET /v2/tracks
+  GET /v2/tracks?lat={lat}&long={long}
 
   {
     "track_ids": [<id1>, <id2>, ...]
@@ -1307,7 +1365,7 @@ Questions (profiling)
 Récupérer la liste des questions auxquelles l'utilisateur a répondu
 -------------------------------------------------------------------
 
-``GET /v2/profiling/users_answers``
+``GET /v2/profiling/users_answers?lat={lat}&long={long}``
 
 ::
 
@@ -1374,8 +1432,8 @@ Modifier une réponse
 
 ::
 
-  PUT /v2/profiling/users_answers/:question_id
-
+  PUT /v2/profiling/users_answers/:question_id?lat={lat}&long={long}    
+                                                  
   {
      answer: {
        question_id: 4,
@@ -1402,7 +1460,7 @@ Pour tous les endpoints ci dessous :
 Créer un like
 -------------
 
-``POST /v2/:resource_type/:resource_id/like``
+``POST /v2/:resource_type/:resource_id/like?lat={lat}&long={long}``
 
 Supprime le dislike associé à la resource s'il existe.
 
@@ -1425,12 +1483,12 @@ Réponse
 Supprimer un like
 -----------------
 
-``DELETE /v2/:resource_type/:resource_id/like``
+``DELETE /v2/:resource_type/:resource_id/like?lat={lat}&long={long}``
 
 Créer un dislike
 ----------------
 
-``POST /v2/:resource_type/:resource_id/dislike``
+``POST /v2/:resource_type/:resource_id/dislike?lat={lat}&long={long}``
 
 Supprime le like associé à la resource s'il existe.
 
@@ -1453,7 +1511,7 @@ Réponse
 Supprimer un dislike
 --------------------
 
-``DELETE /v2/:resource_type/:resource_id/dislike``
+``DELETE /v2/:resource_type/:resource_id/dislike?lat={lat}&long={long}``
 
 Données transverses
 ===================
