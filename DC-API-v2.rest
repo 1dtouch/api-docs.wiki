@@ -322,6 +322,22 @@ Réponse
 
   401 Unauthorized
 
+Détruire une session
+--------------------
+
+::
+
+  DELETE /v2/session
+
+Réponse
+'''''''
+
+Génère un nouvel uuid pour l'utilisateur authentifié
+
+::
+
+  200 Ok
+
 
 Me
 ==
