@@ -1157,6 +1157,10 @@ Réponse
           "name": "Le Fil",
           "id": 4
         },
+        "editorialist": {
+          "name": "Kévin Chavanne",
+          "email": "kevin.chavanne@gmail.com"
+        },
         "categories": ["Cinéma"],
         "tags": [ "Rock", "Pop"],
         "icon": {
