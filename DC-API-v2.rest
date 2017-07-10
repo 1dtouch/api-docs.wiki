@@ -1665,7 +1665,8 @@ Une Musique
      "human": "4:04"
    },
    "author": "KHNG KHAN",
-   "download_url": "http://api.divercities.eu/divercities/external_resource/139/dl?token=LpPGBPjHGoQ3g9ufUdxh"
+   "download_url": "http://api.divercities.eu/divercities/external_resource/139/dl?token=LpPGBPjHGoQ3g9ufUdxh",
+   "file_size": 140123541
  }
 
   
@@ -1714,7 +1715,8 @@ Un Podcast
    },
    "podcast_name": "Trottoir d'à côté",
    "author": "",
-   "download_url": "http://api.divercities.eu/divercities/external_resource/139/dl?token=LpPGBPjHGoQ3g9ufUdxh"
+   "download_url": "http://api.divercities.eu/divercities/external_resource/139/dl?token=LpPGBPjHGoQ3g9ufUdxh",
+   "file_size": 140123541
  }
 
   
@@ -1741,7 +1743,8 @@ Une vidéo
      "human": "3:50"
    },
    "author": "urbaparis",
-   "download_url": "http://api.divercities.eu/divercities/external_resource/139/dl?token=LpPGBPjHGoQ3g9ufUdxh"
+   "download_url": "http://api.divercities.eu/divercities/external_resource/139/dl?token=LpPGBPjHGoQ3g9ufUdxh",
+   "file_size": 140123541
  }
 
   
@@ -1774,6 +1777,7 @@ Notes :
 - Lorsque le contenu ne provient pas d'1D touch (``provider='Other'``), vous devez ouvrir l'url correspondant dans une webview
 - Vous devez utiliser le champ ``resource_type`` pour spécifier l'icône à afficher sur l'illustration
 - Le champ ``download_url`` peut être ``null``. Dans ce cas, l'item n'est pas disponible au téléchargement.
+- ``file_size`` est la taille du fichier pointé par ``download_url`` en bytes
 
 
 
