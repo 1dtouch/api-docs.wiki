@@ -435,7 +435,7 @@ Favoris Divercities
 Index des favoris
 -----------------
 
-- Le résultat est `paginé <https://github.com/1dtouch/1dtouch-music/wiki/DC-API-v1#pagination>`_.
+- Le résultat est `paginé <https://github.com/1dtouch/api-docs/wiki/DC-API-v1#pagination>`_.
 - Le endpoint renvoit dans le même tableau des objets ``capsule`` et des objets ``journey``. Voir le JSON ci dessous
   pour le détail de chacun de ces types.
 - **implémenté**
@@ -1100,29 +1100,46 @@ Index des capsules
 ------------------
 
 - **implémenté**
-- La pagination dépend des paramètres de la requête. Le résultat est paginé sauf si ``radius`` est spécifié.
+
+- La pagination dépend des paramètres de la requête. Voir `pagination <https://github.com/1dtouch/api-docs/wiki/DC-API-v1#pagination>`_ .
+
+- Le format de la réponse est variable selon les 3 scénarios suivants :
+
+  + Si une requête est faite avec `radius` spécifié, le résultat est renvoyé sous le format "capsules et clusters" et **n'est pas paginé**.
+    Les infos des capsules trop proches les unes des autres (au niveau de zoom déduit du radius demandé) ne sont pas renvoyées, au lieu de ça
+    ces capsules sont groupées dans un cluster dont on renvoit les infos (coordonnées et nombre de capsules concernées).
+
+  + Si une requête est faite avec `radius` et `no_clusters=true`, le résultat est renvoyé sous la forme d'un tableau d'un tableau de capsules
+    minimaliste. Cas particulier pour pouvoir gérer le clustering côté frontend. Le résulat est paginé.
+
+  + Dans tout autre cas, le résultat est renvoyé sous la forme "capsules et clusters", mais avec le tableau de clusters toujours vide 
+    (en réalité les clusters ne sont pas calculés, car on considère que l'usage n'est pas à destination d'un affichage sur carte). Le résultat 
+    est paginé.
+
 
 Retourne une liste de capsules, triées par proximité avec l'utilisateur.
 
 ⚠️ L'objet capsule dans une liste se voit agrémenté d'une icône à afficher dans le marker sur la carte.
 
-``GET /v2/capsules?lat={latitude}&long={longitude}&query={query}&scope={"journeys"|"capsules"}&radius={radius}&activity={activity}``
+``GET /v2/capsules?lat={latitude}&long={longitude}&query={query}&scope={"journeys"|"capsules"}&radius={radius}&activity={activity}&no_clusters=true``
 
 Paramètres
 ''''''''''
 
-========== ======== ========
-Nom        Type     Description  
-========== ======== ========
-lat        float    Latitude (position de l'utilisateur) 
-long       float    Longitude (position de l'utilisateur) 
-query      string   [Facultatif] Query de recherche (Cherche sur les champs titre, tags, et résumé des capsules) 
-scope      string   [Facultatif] Scope de rechercher (capsules, journeys). La valeur peut être ``capsules`` (par défaut) ou ``journeys``
-radius     integer  [Facultatif] Rayon de recherche en km 
-activity   string   [FACULTATIF] Filtre la liste renvoyée par activité (choix possibles : ``spectacle`` (spectacle), ``concert`` (concert), 
-                    ``expo`` (expo), ``festival`` (festival), ``cinema`` (cinéma), ``mediatheque`` (bibliothèque, médiathèque), ``librairie`` 
-                    (librairie), ``disquaire`` (disquaire), ``cafe-bar-resto`` (lieu ou manger / boire un verre)
-========== ======== ========
+==========  ======== ========
+Nom         Type     Description  
+==========  ======== ========
+lat         float    Latitude (position de l'utilisateur) 
+long        float    Longitude (position de l'utilisateur) 
+query       string   [Facultatif] Query de recherche (Cherche sur les champs titre, tags, et résumé des capsules) 
+scope       string   [Facultatif] Scope de rechercher (capsules, journeys). La valeur peut être ``capsules`` (par défaut) ou ``journeys``
+radius      integer  [Facultatif] Rayon de recherche en km 
+no_clusters boolean  [Facultatif] N'a d'effet qu'utilisé en même temps que le paramètre ``radius``. Permet de renvoyer les capsules dans le radius
+                     sans pour autant calculer de clusters. Les données sont renvoyées sous un format minimaliste.
+activity    string   [FACULTATIF] Filtre la liste renvoyée par activité (choix possibles : ``spectacle`` (spectacle), ``concert`` (concert), 
+                     ``expo`` (expo), ``festival`` (festival), ``cinema`` (cinéma), ``mediatheque`` (bibliothèque, médiathèque), ``librairie`` 
+                     (librairie), ``disquaire`` (disquaire), ``cafe-bar-resto`` (lieu ou manger / boire un verre)
+==========  ======== ========
 
 
 Note:
@@ -1136,8 +1153,8 @@ Note:
   ``capsules``.
 
 
-Réponse
-'''''''
+Réponse (format générique "capsules et clusters")
+'''''''''''''''''''''''''''''''''''''''''''''''''
 
 ::
 
@@ -1206,9 +1223,26 @@ Réponse
     ]
   }
 
+Réponse (format particulier pour ``radius`` et ``no_clusters``)
+'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
 
-Note: le clustering est susceptible de passer côté front
-(https://developers.google.com/maps/documentation/javascript/marker-clustering).
+::
+
+  [
+    {
+      "id": 1,
+      "latitude": 48.856614,
+      "longitude": 2.3522219,
+      "icon": {
+        "pink": "http://marker.com/icon_pink",
+        "black": "http://marker.com/icon_black",
+        "gray": "http://marker.com/icon_gray"
+      },
+    },
+    ...
+  ]
+
+
 
 Détail d'une capsule
 --------------------
