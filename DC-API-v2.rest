@@ -796,6 +796,109 @@ Réponse
 - ``HTTP 200`` : OK
 - ``HTTP 504`` : Timeout lors de la communication avec l'API du service
 
+
+
+
+Home
+====
+
+Récupérer le contenu de la home
+-------------------------------
+
+Retourne le contenu de la page d'accueil (pour un utilisateur authentifié)
+
+``GET /v2/home?lat={latitude}&long={longitude}``
+
+Paramètres
+''''''''''
+
+====== ====== ================
+Nom    Type   Description  
+====== ====== ================
+lat    float  Latitude de l'utisateur 
+long   float  Longitude de l'utisateur 
+====== ====== ================
+
+Réponse
+'''''''
+
+Un objet contenant 3 sous objets :
+
+- recommended (qui correspond à la catégorie "Pour vous")
+- highlighted (pour "A la une")
+- liked (pour "Nos coups de coeur")
+
+Chacun de ces objets contient un tableau qui peut contenir des capsules comme des parcours (les deux types sont mélangés)
+
+::
+
+  Status: 200 OK
+  
+  {
+    "recommended": [{
+      <capsule | parcours>,
+      ...
+    }],
+    "highlighted": [
+      <capsule | parcours>,
+      ...
+    ],
+    "liked": [
+      <capsule | parcours>,
+      ...
+    ]
+  }
+
+
+Capsule
+~~~~~~~
+
+::
+
+  {
+    "id": 1,
+    "resource_type": "Capsule",
+    "title": "Capsule 1",
+    "summary": "Lorem ipsum",
+    "description": "Lorem ipsum dolor sin amet",
+    "address": "Saint-Etienne",
+    "distance": "3.097438927",
+    "latitude": 45.439695,
+    "longitude": 4.3871779,
+    "tags": ["Rock", "Pop"],
+    "cover": {
+      "small_url": "http://placehold.it/100",
+      "medium_url": "http://placehold.it/300",
+      "large_url": "http://placehold.it/600"
+    }
+  }
+
+.. _home_parcours:
+
+Parcours
+~~~~~~~~
+
+
+::
+
+  {
+    "id": 1,
+    "resource_type": "Journey",
+    "title": "Journey 1",
+    "summary": "Lorem ipsum",
+    "description": "Lorem ipsum dolor sin amet",
+    "city": "Saint-Etienne",
+    "distance": "3.097438927",
+    "latitude": 45.439695,
+    "longitude": 4.3871779,
+    "cover": {
+      "small_url": "http://placehold.it/100",
+      "medium_url": "http://placehold.it/300",
+      "large_url": "http://placehold.it/600"
+    }
+  }
+
+
 Parcours
 ========
 
