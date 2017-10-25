@@ -842,7 +842,7 @@ Les éléments sont triés selon deux modes :
   
   {
     "recommended": [{
-      <capsule | parcours>,
+      <capsule>,
       ...
     }],
     "highlighted": [
@@ -871,6 +871,8 @@ Capsule
     "distance": "3.097438927",
     "latitude": 45.439695,
     "longitude": 4.3871779,
+    "favorited": "true",
+    "favorite_id": "154",
     "tags": ["Rock", "Pop"],
     "cover": {
       "small_url": "http://placehold.it/100",
@@ -897,6 +899,8 @@ Parcours
     "distance": "3.097438927",
     "latitude": 45.439695,
     "longitude": 4.3871779,
+    "favorited": "true",
+    "favorite_id": "154",
     "cover": {
       "small_url": "http://placehold.it/100",
       "medium_url": "http://placehold.it/300",
