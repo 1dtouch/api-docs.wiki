@@ -815,8 +815,8 @@ Paramètres
 ====== ====== ================
 Nom    Type   Description  
 ====== ====== ================
-lat    float  Latitude de l'utisateur 
-long   float  Longitude de l'utisateur 
+lat    float  Latitude de l'utisateur (optionnel)
+long   float  Longitude de l'utisateur (optionnel)
 ====== ====== ================
 
 Réponse
@@ -829,6 +829,12 @@ Un objet contenant 3 sous objets :
 - liked (pour "Nos coups de coeur")
 
 Chacun de ces objets contient un tableau qui peut contenir des capsules comme des parcours (les deux types sont mélangés)
+
+Les éléments sont triés selon deux modes :
+
+- Si  une position utilisateur a été donné dans la requête (paramètres ``lat`` et ``long`` spécifiés), les éléments sont classé
+  par proximité et par date d'ajout dans la catégorie (ajoutés les plus récemment en premier)
+- Si pas de position utilisateur n'a été donnée, alors les éléments sont seulement triés par date d'ajout dans la catégorie
 
 ::
 
