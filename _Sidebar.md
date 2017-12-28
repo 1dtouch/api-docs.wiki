@@ -1,5 +1,4 @@
 - Divercities
-  - [Clés oauth](DC-Clés-Oauth)
   - [API v0.5](DC-API-v0.5)
   - [API v1](DC-API-v1)
   - [API v2](DC-API-v2)
