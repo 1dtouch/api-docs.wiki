@@ -1,0 +1,748 @@
+
+## Capsules
+
+### Liste des capsules
+Retourne la liste des capsules par ordre de date de création
+Cette resource est paginée
+
+```
+GET /bo/capsules
+```
+
+#### Paramètres
+
+| Nom | Type | Description  |
+| ------ | ------ | ----- |
+|  state  |  string  | [FACULTATIF] Etat des capsules que l'on veut en retour, peut être parmis `draft`, `need_validation`, and `active` |
+|  for_me  |  boolean  | [FACULTATIF] Si `true`, alors renvoie les capsules en attente de validation, dont l'utilisateur courant est l'éditorialiste |
+
+#### Réponse
+Tableau de capsules, triées et paginées par date de création
+
+```
+Status: 200 OK
+
+[
+	{
+		"id": 3,
+		"title": "Capsule 1",
+		"summary": "Lorem ipsum",
+		"address": "Saint-Etienne",
+		"latitude": 45.439695,
+		"longitude": 4.3871779,
+		"tags": [
+			"Rock",
+			"Pop"
+		],
+		"cover": {
+			"small_url": "http://placehold.it/100",
+			"medium_url": "http://placehold.it/300",
+			"large_url": "http://placehold.it/600"
+		}
+	}, {
+		"id": 4,
+		"title": "Capsule 2",
+		"summary": "Lorem ipsum",
+		"address": "Paris",
+		"latitude": 48.856614,
+		"longitude": 2.3522219,
+		"tags": [
+			"Reggae",
+			"Ragga",
+			"Ska"
+		],
+		"cover": {
+			"small_url": "http://placehold.it/100",
+			"medium_url": "http://placehold.it/300",
+			"large_url": "http://placehold.it/600"
+		}
+	}
+]
+```
+
+### Détail d'une capsule
+
+Retourne une capsule en particulier
+
+```
+GET /bo/capsules/:id
+```
+
+#### Paramètres
+
+| Nom | Type | Description  |
+| ------ | ------ | ----- |
+|  id  |  int  |  Identifiant de la capsule  |
+
+#### Réponse
+
+Détail de la capsule
+
+```
+Status: 200 OK
+
+{
+	"id": 1,
+	"title": "Capsule 1",
+	"summary": "Lorem ispum",
+	"description": "Lorem ipsum dolor sin amet",
+	"address": "Saint-Etienne",
+	"latitude": 45.439695,
+	"longitude": 4.3871779,
+	"tags": ["Rock", "Pop"],
+	"cover": {
+		"small_url": "http://placehold.it/100",
+		"medium_url": "http://placehold.it/300",
+		"large_url": "http://placehold.it/600"
+	},
+	"capsule_items": [
+		{
+			"id": 1,
+			"position": 1,
+			"description": "Lorem ipsum dolor sin amet",
+			"resource": <resource-object>
+		}, {
+			"id": 2,
+			"position": 2,
+			"description": "Lorem ipsum dolor sin amet",
+			"resource": <resource-object>
+		}
+	],
+	"customer": {
+		"id": 1,
+		"name": "Customer 1",
+		"email": "customer1@example.com",
+		"phone": "0477329562",
+		"website": "http://example.com",
+		"address": "Saint-Etienne",
+		"latitude": 45.439695,
+		"longitude": 4.3871779,
+		"opening_time": {
+			"wed_1_open": "15:00",
+			"wed_1_close": "18:00",
+			"thu_1_open": "12:00",
+			"thu_1_close": "14:00",
+			"fri_1_open": "12:00",
+			"fri_1_close": "14:00",
+			"sat_1_open": "15:00",
+			"sat_1_close": "18:00"
+		}
+	},
+	"editorialist": {
+		"name": "Kévin Chavanne",
+		"email": "kevin.chavanne@gmail.com"
+	}
+}
+```
+
+Où `<resource-object>` peut représenter plusieurs types de resources.
+* Soit un contenu provenant d'1D touch. Pour le moment, ca ne peut être qu'une playlist. Dans ce cas là, le champ `provider` vaudra `1D touch`, et le champ `resource_type` vaudra `playlist`. Exemple : 
+
+```
+{
+  "id": 5,
+  "position": 5,
+  "description": "Lorem ipsum dolor sin amet",
+  "resource":
+  {
+    "id": 10444,
+    "resource_type": "playlist",
+    "provider": "1D touch",
+    "title": "Playlist 1",
+    "cover":
+    {
+      "small_url": "http://placehold.it/100",
+      "medium_url": "http://placehold.it/300",
+      "large_url": "http://placehold.it/600"
+    },
+    "track_count": 1,
+    "tracks": [
+    {
+      "id": 709377,
+      "title": "La chanson de Prévert (Orch. Alain Goraguer)",
+      "duration":
+      {
+        "iso_8601": "PT00H03M02S",
+        "seconds": 182,
+        "human": "3:02"
+      },
+      "track_number": 8,
+      "explicit": false,
+      "high_bitrate_url": "/divercities/tracks/709377/high",
+      "low_bitrate_url": "/divercities/tracks/709377/low",
+      "liked": false,
+      "artists": [
+        "Nilco"
+      ],
+      "cover":
+      {
+        "small_url": "http://play-assets-production.1dtouch.com/cargo/small_3220017796247.jpg",
+        "medium_url": "http://play-assets-production.1dtouch.com/cargo/medium_3220017796247.jpg",
+        "large_url": "http://play-assets-production.1dtouch.com/cargo/large_3220017796247.jpg"
+      }
+    }]
+  }
+}
+```
+
+* Soit un contenu provenant de l'exterieur. Dans ce cas là, le champ `provider` vaudra `Other`, et le champ `resource_type` prendra une valeur parmis : `article`, `book`, `comic`, `music`, `photography`, `podcast`, `video`, `video_game`. Voila à quoi ressemblent ces resources : 
+  
+  * Un article :
+  ```
+    {
+      "id": 5,
+      "position": 5,
+      "description": "Lorem ipsum dolor sin amet",
+      "resource":
+      {
+        "id": 390,
+        "resource_type": "article",
+        "provider": "Other",
+        "url": "http://localhost:3000/divercities/external_resources/139?token=LpPGBPjHGoQ3g9ufUdxh",
+        "cover": {
+          "small_url": "https://unsplash.it/170/65?random",
+          "medium_url": "https://unsplash.it/340/130?random",
+          "large_url": "https://unsplash.it/580/260?random"
+        },
+        "title": "Les Grands Voisins, un village utopique en plein Paris",
+        "host": "www.streetpress.com",
+        "author": "Denis Meyer"
+      }
+    }
+  ```
+  
+  * Un livre
+  ```
+    {
+      "id": 5,
+      "position": 5,
+      "description": "Lorem ipsum dolor sin amet",
+      "resource":
+      {
+        "id": 391,
+        "resource_type": "book",
+        "provider": "Other",
+        "url": "http://localhost:3000/divercities/external_resources/139?token=LpPGBPjHGoQ3g9ufUdxh",
+        "cover": {
+          "small_url": "https://unsplash.it/170/65?random",
+          "medium_url": "https://unsplash.it/340/130?random",
+          "large_url": "https://unsplash.it/580/260?random"
+        },
+        "title": "Le Détour de France – Une école buissonnière",
+        "host": "editions.hyperville.fr",
+        "author": "Collectif Etc"
+      }
+    }
+  ```
+  
+  * Une BD / Un Manga
+  ```
+    {
+      "id": 5,
+      "position": 5,
+      "description": "Lorem ipsum dolor sin amet",
+      "resource":
+      {
+        "id": 391,
+        "resource_type": "comic",
+        "provider": "Other",
+        "url": "http://localhost:3000/divercities/external_resources/139?token=LpPGBPjHGoQ3g9ufUdxh",
+        "cover": {
+          "small_url": "https://unsplash.it/170/65?random",
+          "medium_url": "https://unsplash.it/340/130?random",
+          "large_url": "https://unsplash.it/580/260?random"
+        },
+        "title": "Lorem ispum",
+        "host": "foo.bar",
+        "author": "John Doe"
+      }
+    }
+  ```
+  
+  * Une Musique
+  ```
+    {
+      "id": 5,
+      "position": 5,
+      "description": "Lorem ipsum dolor sin amet",
+      "resource":
+      {
+        "id": 401,
+        "resource_type": "music",
+        "provider": "Other",
+        "url": "http://localhost:3000/divercities/external_resources/139?token=LpPGBPjHGoQ3g9ufUdxh",
+        "cover": {
+          "small_url": "https://unsplash.it/170/65?random",
+          "medium_url": "https://unsplash.it/340/130?random",
+          "large_url": "https://unsplash.it/580/260?random"
+        },
+        "title": "Чадах (Chadakh)",
+        "host": "soundcloud.com",
+        "duration": {
+          "iso_8601": "PT4M4S",
+          "seconds": 244,
+          "human": "4:04"
+        },
+        "author": "KHNG KHAN"
+      }
+    }
+  ```
+  
+  * Une Photographie
+  ```
+    {
+      "id": 5,
+      "position": 5,
+      "description": "Lorem ipsum dolor sin amet",
+      "resource":
+      {
+        "id": 391,
+        "resource_type": "photography",
+        "provider": "Other",
+        "url": "http://localhost:3000/divercities/external_resources/139?token=LpPGBPjHGoQ3g9ufUdxh",
+        "cover": {
+          "small_url": "https://unsplash.it/170/65?random",
+          "medium_url": "https://unsplash.it/340/130?random",
+          "large_url": "https://unsplash.it/580/260?random"
+        },
+        "title": "Lorem ispum",
+        "host": "foo.bar",
+        "author": "John Doe"
+      }
+    }
+  ```
+  
+  * Un Podcast
+  ```
+    {
+      "id": 5,
+      "position": 5,
+      "description": "Lorem ipsum dolor sin amet",
+      "resource":
+      {
+        "id": 392,
+        "resource_type": "podcast",
+        "provider": "Other",
+        "url": "http://localhost:3000/divercities/external_resources/139?token=LpPGBPjHGoQ3g9ufUdxh",
+        "cover": {
+          "small_url": "https://unsplash.it/170/65?random",
+          "medium_url": "https://unsplash.it/340/130?random",
+          "large_url": "https://unsplash.it/580/260?random"
+        },
+        "title": "Les Grands Voisins invités de Trottoir d'à côté",
+        "host": "trottoir-dacote.fr",
+        "duration": {
+          "iso_8601": "PT1H6M15S",
+          "seconds": 3975,
+          "human": "6:15"
+        },
+        "podcast_name": "Trottoir d'à côté",
+        "author": ""
+      }
+    }
+  ```
+  
+  * Une vidéo
+  ```
+    {
+      "id": 5,
+      "position": 5,
+      "description": "Lorem ipsum dolor sin amet",
+      "resource":
+      {
+        "id": 387,
+        "resource_type": "video",
+        "provider": "Other",
+        "url": "http://localhost:3000/divercities/external_resources/139?token=LpPGBPjHGoQ3g9ufUdxh",
+        "cover": {
+          "small_url": "https://unsplash.it/170/65?random",
+          "medium_url": "https://unsplash.it/340/130?random",
+          "large_url": "https://unsplash.it/580/260?random"
+        },
+        "title": "Les Grands Voisins",
+        "host": "www.youtube.com",
+        "duration": {
+          "iso_8601": "PT3M50S",
+          "seconds": 230,
+          "human": "3:50"
+        },
+        "author": "urbaparis"
+      }
+    }
+  ```
+  
+  * Un Jeux vidéo
+  ```
+    {
+      "id": 5,
+      "position": 5,
+      "description": "Lorem ipsum dolor sin amet",
+      "resource":
+      {
+        "id": 391,
+        "resource_type": "video_game",
+        "provider": "Other",
+        "url": "http://localhost:3000/divercities/external_resources/139?token=LpPGBPjHGoQ3g9ufUdxh",
+        "cover": {
+          "small_url": "https://unsplash.it/170/65?random",
+          "medium_url": "https://unsplash.it/340/130?random",
+          "large_url": "https://unsplash.it/580/260?random"
+        },
+        "title": "Lorem ispum",
+        "host": "foo.bar",
+        "author": "John Doe"
+      }
+   }
+  ```
+
+## Création d'une capsule
+
+```
+POST /bo/capsules
+
+{
+	"capsule": {
+		"title": "Hello",
+		"description": "Lorem ispum dolor sin amet", 
+		"summary": "Lorem ispum",
+		"address": "42 rue Pablo Picasso, 42000 Saint-Etienne",
+		"divercities_customer_id": 3,
+		"editorialist_id": 2,
+		"tags": ["Rock", "RnB"]
+	},
+	"capsule_items": [
+		capsule_item_object,
+		capsule_item_object
+	]
+}
+```
+
+où `capsule_item_object` peut être :
+
+* Une playlist 1D touch :
+```
+{
+	"type": "playlist",
+	"position": 0,
+	"description": "Foobar",
+	"url": "http://music.1dtouch.com/23432"
+}
+```
+
+* Une musique :
+```
+{
+	"type": "music",
+	"position": 0,
+	"description": "Foobar",
+	"url": "http://www.soundcloud.com/23432",
+	"author": "Gramatik",
+	"duration": 228,
+	"remote_illustration_url": "http://unsplash.it/200/200
+}
+```
+
+* Un livre : 
+```
+{
+	"type": "book",
+	"position": 0,
+	"description": "Foobar",
+	"url": "http://www.galimard.fr/example",
+	"author": "Jean Paul Sartre",
+	"remote_illustration_url": "http://unsplash.it/200/200
+}
+```
+
+* Un podcast : 
+```
+{
+	"type": "podcast",
+	"position": 0,
+	"description": "Foobar",
+	"url": "http://www.podcast.fr/example",
+	"author": "John Doe",
+	"remote_illustration_url": "http://unsplash.it/200/200,
+	"podcast_name": "Example de nom de podcast",
+	"duration": 2245
+}
+```
+
+* Une BD, un manga : 
+```
+{
+	"type": "comic",
+	"position": 0,
+	"description": "Foobar",
+	"url": "http://www.comic.fr/example",
+	"author": "Uderzo",
+	"remote_illustration_url": "http://unsplash.it/200/200
+}
+```
+
+* Une photographie : 
+```
+{
+	"type": "phography",
+	"position": 0,
+	"description": "Foobar",
+	"url": "http://www.pictures.fr/example",
+	"author": "Hamilton",
+	"remote_illustration_url": "http://unsplash.it/200/200
+}
+```
+
+* Un article : 
+```
+{
+	"type": "article",
+	"position": 0,
+	"description": "Foobar",
+	"url": "http://www.lemonde.fr/example",
+	"author": "JC",
+	"remote_illustration_url": "http://unsplash.it/200/200
+}
+```
+
+* Une vidéo : 
+```
+{
+	"type": "video",
+	"position": 0,
+	"description": "Foobar",
+	"url": "http://www.youtube.com/1232531",
+	"author": "An author",
+	"remote_illustration_url": "http://unsplash.it/200/200,
+	"duration": 235
+}
+```
+
+* Un jeux vidéo : 
+```
+{
+	"type": "video_game",
+	"position": 0,
+	"description": "Foobar",
+	"url": "http://www.videogame.com/example",
+	"author": "Game author",
+	"remote_illustration_url": "http://unsplash.it/200/200
+}
+```
+
+#### Paramètres
+
+* Pour la capsule
+
+| Nom | Type | Description  |
+| ------ | ------ | ----- |
+|  capsule[title]  |  string  |  Titre de la capsule  |
+|  capsule[description]  |  string  |  Description de la capsule  |
+|  capsule[summary]  |  string  |  Résumé de la capsule  |
+|  capsule[divercities_customer_id]  |  string  |  Identifiant du client à qui cette capsule est rattachée |
+|  capsule[editorialist_id]  |  string  |  Identifiant de l'éditorialiste qui devra valider cette capsule  |
+|  capsule[tags]  |  [string]  |  Tableau de tags  |
+
+* Pour les capsule items
+
+| Nom | Type | Description  |
+| ------ | ------ | ----- |
+|  capsule_items[type]  |  string  |  Parmis `playlist`, `music`, `book`, `comic`, `video`, `photography`, `video_game`, `podcast`, et `article` |
+|  capsule_items[description]  |  string  |  Description de l'item  |
+|  capsule_items[position]  |  integer  |  Position de l'item dans la capsule  |
+|  capsule_items[url]  |  string  |  Url de l'item associé |
+|  capsule_items[author]  |  string  | (Pas obligatoire lorsque type vaut 'playlist') Auteur  |
+|  capsule_items[remote_illustration_url]  |  string  | (Pas obligatoire lorsque type = 'playlist') Url de l'illustration  |
+|  capsule_items[duration]  |  integer  | (Obligatoire seulement lorsque type vaut `music`, `video` ou `podcast` ) Durée en secondes  |
+|  capsule_items[podcast_name]  |  string  | (Obligatoire seulement lorsque type vaut 'podcast') Nom du podcast  |
+
+#### Réponse
+
+* Si les données envoyées sont correctes :
+```
+201 Created
+
+{
+  "id": 50,
+  "title": "title",
+  "summary": "a summary",
+  "description": "a description",
+  "address": "address",
+  "latitude": 45.5122005,
+  "longitude": -122.6770026,
+  "customer": {
+    "id": 8,
+    "name": "Customer"
+  },
+  "editorialist": {
+    "id": 8,
+    "name": "John Doe"
+  },
+  "tags": [],
+  "cover": {
+    "original_url": "image.com",
+    "small_url": "image.com",
+    "medium_url": "image.com",
+    "large_url": "image.com"
+  },
+  "capsule_items": [<...>],
+  "liked": false,
+  "highlighted": false
+}
+```
+
+* Si les données envoyées sont incorrectes, les erreurs correspondantes sont renvoyées :
+```
+400 Bad Request
+
+{
+	'errors': {
+		'capsule': {
+			'description': ['doit être rempli(e)'],
+			'position': ['doit être rempli(e)']
+		},
+		'capsule_items': {
+			'0': {
+				'url': ['doit être rempli(e)']
+			}
+		}
+	}
+}
+```
+
+
+
+### Child Capsules
+
+#### Liste des child capsules
+
+Retourne les child capsule de la capsule parent spécifiée
+
+```
+GET /bo/capsules/:id/children
+```
+
+#### Paramètres
+
+| Nom | Type | Description  |
+| ------ | ------ | ----- |
+|  id  |  int  |  Identifiant de la capsule parent |
+
+
+#### Réponse
+
+Tableau contenant la liste des child capsules. Les éléments sont triés par date de création.
+
+```
+[{
+  "id": 1,
+  "title": "mon titre",
+  "address": "1 rue du parc, 69500 Bron",
+  "manual_gps_coordinates": false,
+  "latitude": 4.22,
+  "longitude": 31.565 
+}, 
+...
+]
+
+```
+
+
+#### Création de child capsules
+
+Crée plusieurs child capsule pour la capsule parent spécifiée.
+
+
+```
+POST /bo/capsules/:id/children
+
+{
+  "children": [{
+    "title": "nouveau titre",
+    "address": "nouvelle adresse",
+    "manual_gps_coordinates": true,
+    "latitude": 4.22,
+    "longitude": 31.565 
+  },
+  ...]
+}
+```
+
+#### Paramètres
+
+| Nom | Type | Description  |
+| ------ | ------ | ----- |
+|  id  |  int  |  Identifiant de la capsule  parent |
+| children | array | Tableau des child capsules à créer |
+| children[][title] | string | Titre de la child capsule |
+| children[][address] | string | Adresse de la child capsule |
+| children[][manual_gps_coordinates] | boolean | Si `true` : les coordonnées GPS doivent être précisées avec les propriétés `latitude` et `longitude`. Si `false`, les coordonnées GPS seront déduite à partir de l'adresse de la capsule |
+| children[][latitude] | number | Coordonnée GPS latitude de la capsule (obligatoire si `manual_gps_coordinates` vaut `true`. Dans le cas contraire, ce paramètre est ignoré et n'a pas d'effet |
+| children[][longitude] | number | Coordonnée GPS longitude de la capsule (obligatoire si `manual_gps_coordinates` vaut `true`. Dans le cas contraire, ce paramètre est ignoré et n'a pas d'effet |
+
+#### Réponse
+
+```
+STATUS 201
+
+
+[{
+  "id": 1,
+  "title": "nouveau titre",
+  "address": "nouvelle adresse",
+  "manual_gps_coordinates": true,
+  "latitude": 4.22,
+  "longitude": 31.565 
+}, 
+...
+]
+```
+
+En cas d'erreur sur la valeur d'un champ : 
+
+```
+STATUS 400
+
+{
+  "1": {
+    "title": ["doit être rempli(e)"],
+    "address": ["cette adresse semble invalide"]
+  },
+  "2": {
+    "title": ["doit être rempli(e)"]
+  }
+}
+```
+
+Ce qui signifie que les capsules aux indexes 1 et 2 du tableau passé en requête sont invalides, avec le détail des erreurs par champ
+pour chacune de ces capsules. (Ici, on en déduit que la capsule à l'index 0 et aux indexes supérieurs à 2 sont valides).
+
+Notes : 
+
+- En cas d'erreur, aucune capsule n'est crée, même si certaines capsules données en entrée sont valides.
+
+#### Suppression de child capsules
+
+```
+DELETE /bo/capsules/:id/children
+
+{
+  "ids": [1, 4, 7]
+}
+```
+
+#### Paramètres
+
+| Nom | Type | Description  |
+| ------ | ------ | ----- |
+|  id  |  int  |  Identifiant de la capsule parent |
+| ids | array<int> | Tableau des IDs des child capsules à supprimer |
+
+
+#### Réponse
+
+Succès : `STATUS 200`
+
+Erreur : `STATUS 400`
+
+En cas d'erreur, aucune capsule n'est supprimée (même si l'erreur ne concernait que certaines d'entre elles)
+
