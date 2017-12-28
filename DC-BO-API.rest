@@ -1,0 +1,64 @@
+.. contents:: Table des matières
+  :backlinks: none
+  :depth: 2
+
+
+Général
+=======
+
+
+Faire tourner l'API en local
+----------------------------
+
+.. FIXME
+
+T'as juste à cloner 1D touch music, te mettre sur la branche ``divercities``, puis de démarrer un serveur avec ``rails s`` ou ``foreman start`` selon tes préférences.
+
+Pour ajouter des données de seed, tu peux lancer la task ``rake divercities:seed`` (il faut par contre que tu demarre redis, sinon t'auras une erreur). Ca créera plusieurs choses, dont des capsules, des clients, et un utilisateur dont tu devra garder les tokens (qui s'afficheront à la fin de la tâche dans la console) pour l'authentification.
+
+Authentification
+----------------
+
+Pour chaque utilisateur, 2 éléments sont attribués : un token d'authentification ``authenticate_token`` et un identifiant ``uuid``.
+
+Ces tokens doivent être présent dans les headers de **chaque requête** pour authentifier l'utilisateur côté API.
+
+Les headers à ajouter sont :
+
+::
+
+  X-Auth-Token: {token d'authentification}
+  X-User-Uuid: {uuid de l'utilisateur}
+
+Lorsque que tu lances la tâche ``rake divercities:seed``, tu récupereras dans la console les tokens de l'utilisateur créé sous la forme : ``divercities_user_token=LpPGBPjHGoQ3g9ufUdxh&divercities_user_uuid=2201e00f-6bb9-434c-a82e-0d50e2718966`` 
+
+Pour faire le mapping avec les tokens à envoyer dans les headers, ``divercities_user_token`` correspond à ``X-Auth-Token`` et ``divercities_user_uuid`` correspond à ``X-User-Uuid``
+
+S'ils ne sont pas présents, on obtient la réponse :
+
+
+::
+
+  401 Unauthorized
+  
+  {
+    'error': "You're not authorized to access this content"
+  }
+
+Pagination
+----------
+
+Les resources paginées renvoient 15 résultats par page. On spécifie la page souhaité via le paramètre d'url ``page``. On peut surcharger le nombre d'éléments renvoyés par défaut en utilisant le paramètre ``per_page``
+
+::
+
+  GET /bo/capsules
+
+La réponse d'une resource paginée contient un élement ``Link`` dans les headers spécifique à la pagination : 
+
+::
+
+  Link: "<http://1dtouch.com/divercities/capsules?lat=45.439695&long=4.3871779&page=4>; rel=\"next\",
+  <http://1dtouch.com/divercities/capsules?lat=45.439695&long=4.3871779&page=2>; rel=\"prev\",
+  <http://1dtouch.com/divercities/capsules?lat=45.439695&long=4.3871779&page=1>; rel=\"first\",
+  <http://1dtouch.com/divercities/capsules?lat=45.439695&long=4.3871779&page=5>; rel=\"last\""
