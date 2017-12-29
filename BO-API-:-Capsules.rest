@@ -26,11 +26,11 @@ Paramètres
 Nom        Type     Description  
 ========== ======== ====================
 query      string   [FACULTATIF] Effectue une recherche. Filtre les capsules selon une recherche effectuée sur leur titre, description et résumé,
-                                 à partir de la chaîne donnée en paramètre
+                    à partir de la chaîne donnée en paramètre
 state      string   [FACULTATIF] Filtre les capsules selon leur état. Valeur de l'état parmi ``draft``, ``need_validation``, and ``active`` .
 for_me     boolean  [FACULTATIF] Si ``true``, alors renvoie les capsules en attente de validation, dont l'utilisateur courant est l'éditorialiste 
 no_journey boolean  [FACULTATIF] Si ``true``, alors renvoie seulement les capsules qui ne sont pas liées à un parcours. ``false`` ne filtre pas les capsules
-                                 (même effet que si le paramètre n'était pas donné)
+                    (même effet que si le paramètre n'était pas donné)
 ========== ======== ====================
 
 Réponse
