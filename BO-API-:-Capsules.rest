@@ -887,7 +887,7 @@ Playlist 1D touch
 
   
 Un article, un livre, une BD / un manga, une photographie, un jeu vidéo
------------------------------------------------------------------------
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
 ::
 
@@ -908,7 +908,7 @@ Un article, un livre, une BD / un manga, une photographie, un jeu vidéo
 
 
 Une musique, une vidéo
-----------------------
+""""""""""""""""""""""
 
 Propriété spécifique : ``duration``.
 
@@ -935,7 +935,7 @@ Propriété spécifique : ``duration``.
   }
 
 Un Podcast
-----------
+""""""""""
 
 Propriétés spécifiques : ``duration``, ``podcast_name``
 
