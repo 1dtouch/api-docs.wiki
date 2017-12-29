@@ -829,3 +829,139 @@ Erreur : ``STATUS 400``
 
 En cas d'erreur, aucune capsule n'est supprimée (même si l'erreur ne concernait que certaines d'entre elles)
 
+
+Objets génériques
+=================
+
+Quelques objets JSON génériques qui sont utilisé au sein du JSON retourné par plusieurs endpoint.
+
+
+Capsule item resource object
+----------------------------
+
+.. contents:: 
+  :backlinks: none
+  :depth: 2
+
+
+Playlist 1D touch
+"""""""""""""""""
+
+::
+
+  {
+    "id": 10444,
+    "resource_type": "playlist",
+    "provider": "1D touch",
+    "title": "Playlist 1",
+    "cover":
+    {
+      "small_url": "http://placehold.it/100",
+      "medium_url": "http://placehold.it/300",
+      "large_url": "http://placehold.it/600"
+    },
+    "track_count": 1,
+    "tracks": [
+    {
+      "id": 709377,
+      "title": "La chanson de Prévert (Orch. Alain Goraguer)",
+      "duration":
+      {
+        "iso_8601": "PT00H03M02S",
+        "seconds": 182,
+        "human": "3:02"
+      },
+      "track_number": 8,
+      "explicit": false,
+      "high_bitrate_url": "/divercities/tracks/709377/high",
+      "low_bitrate_url": "/divercities/tracks/709377/low",
+      "liked": false,
+      "artists": [
+        "Nilco"
+      ],
+      "cover":
+      {
+        "small_url": "http://play-assets-production.1dtouch.com/cargo/small_3220017796247.jpg",
+        "medium_url": "http://play-assets-production.1dtouch.com/cargo/medium_3220017796247.jpg",
+        "large_url": "http://play-assets-production.1dtouch.com/cargo/large_3220017796247.jpg"
+      }
+    }]
+  }
+
+  
+Un article, un livre, une BD / un manga, une photographie, un jeu vidéo
+-----------------------------------------------------------------------
+
+::
+
+  {
+    "id": 390,
+    "resource_type": <"article"|"book"|"comic"|"photography"|"video_game">,
+    "provider": "Other",
+    "url": "http://localhost:3000/divercities/external_resources/139?token=LpPGBPjHGoQ3g9ufUdxh",
+    "cover": {
+      "small_url": "https://unsplash.it/170/65?random",
+      "medium_url": "https://unsplash.it/340/130?random",
+      "large_url": "https://unsplash.it/580/260?random"
+    },
+    "title": "Les Grands Voisins, un village utopique en plein Paris",
+    "host": "www.streetpress.com",
+    "author": "Denis Meyer"
+  }
+
+
+Une musique, une vidéo
+----------------------
+
+Propriété spécifique : ``duration``.
+
+::
+
+  {
+    "id": 401,
+    "resource_type": <"music"|"video">,
+    "provider": "Other",
+    "url": "http://localhost:3000/divercities/external_resources/139?token=LpPGBPjHGoQ3g9ufUdxh",
+    "cover": {
+      "small_url": "https://unsplash.it/170/65?random",
+      "medium_url": "https://unsplash.it/340/130?random",
+      "large_url": "https://unsplash.it/580/260?random"
+    },
+    "title": "Чадах (Chadakh)",
+    "host": "soundcloud.com",
+    "duration": {
+      "iso_8601": "PT4M4S",
+      "seconds": 244,
+      "human": "4:04"
+    },
+    "author": "KHNG KHAN"
+  }
+
+Un Podcast
+----------
+
+Propriétés spécifiques : ``duration``, ``podcast_name``
+
+::
+
+  {
+    "id": 392,
+    "resource_type": "podcast",
+    "provider": "Other",
+    "url": "http://localhost:3000/divercities/external_resources/139?token=LpPGBPjHGoQ3g9ufUdxh",
+    "cover": {
+      "small_url": "https://unsplash.it/170/65?random",
+      "medium_url": "https://unsplash.it/340/130?random",
+      "large_url": "https://unsplash.it/580/260?random"
+    },
+    "title": "Les Grands Voisins invités de Trottoir d'à côté",
+    "host": "trottoir-dacote.fr",
+    "duration": {
+      "iso_8601": "PT1H6M15S",
+      "seconds": 3975,
+      "human": "6:15"
+    },
+    "podcast_name": "Trottoir d'à côté",
+    "author": ""
+  }
+
