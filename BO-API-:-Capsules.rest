@@ -270,6 +270,8 @@ capsule_items        array     Le contenu de la capsule. C'est un tableau de plu
                                - Soit un contenu provenant de l'exterieur. Dans ce cas là, le champ ``provider`` vaudra ``Other``, et le 
                                  champ ``resource_type`` prendra une valeur parmis : ``article``, ``book``, ``comic``, ``music``, ``photography``, 
                                  ``podcast``, ``video``, ``video_game``. 
+
+                               `Voir le détail des objets resource <Capsule item resource object_>`_
 ==================== ========= ================= 
 
 
