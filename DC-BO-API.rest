@@ -68,6 +68,7 @@ Domaines
 =========
 
 - `Capsules <https://github.com/1dtouch/api-docs/wiki/BO-API-:-Capsules>`_
+- `Map icons <https://github.com/1dtouch/api-docs/wiki/BO-API-:-Map-icons>`_
 
 
 Types génériques
