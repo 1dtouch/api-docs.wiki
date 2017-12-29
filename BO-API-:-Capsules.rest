@@ -17,24 +17,28 @@ Cette resource est paginée
 
 ::
 
-  GET /bo/capsules
+  GET /bo/capsules?query=..&state=..&for_me=..&no_journey=..
 
 Paramètres
 """"""""""
 
-======= ======== ====================
-Nom     Type     Description  
-======= ======== ====================
-state   string   [FACULTATIF] Etat des capsules que l'on veut en retour, peut être parmis ``draft``, ``need_validation``, and ``active`` 
-for_me  boolean  [FACULTATIF] Si ``true``, alors renvoie les capsules en attente de validation, dont l'utilisateur courant est l'éditorialiste 
-======= ======== ====================
+========== ======== ====================
+Nom        Type     Description  
+========== ======== ====================
+query      string   [FACULTATIF] Effectue une recherche. Filtre les capsules selon une recherche effectuée sur leur titre, description et résumé,
+                                 à partir de la chaîne donnée en paramètre
+state      string   [FACULTATIF] Filtre les capsules selon leur état. Valeur de l'état parmi ``draft``, ``need_validation``, and ``active`` .
+for_me     boolean  [FACULTATIF] Si ``true``, alors renvoie les capsules en attente de validation, dont l'utilisateur courant est l'éditorialiste 
+no_journey boolean  [FACULTATIF] Si ``true``, alors renvoie seulement les capsules qui ne sont pas liées à un parcours. ``false`` ne filtre pas les capsules
+                                 (même effet que si le paramètre n'était pas donné)
+========== ======== ====================
 
 Réponse
 """""""
 
 Tableau de capsules, triées et paginées par date de création
 
-::
+.. parsed-literal::
 
   Status: 200 OK
   
@@ -50,6 +54,7 @@ Tableau de capsules, triées et paginées par date de création
         "Rock",
         "Pop"
       ],
+      "customer": `<customer> <Détail de l'objet customer_>`_,
       "cover": {
         "small_url": "http://placehold.it/100",
         "medium_url": "http://placehold.it/300",
@@ -74,6 +79,11 @@ Tableau de capsules, triées et paginées par date de création
       }
     }
   ]
+
+
+Détail de l'objet customer
+''''''''''''''''''''''''''
+
 
 Détail d'une capsule
 --------------------
