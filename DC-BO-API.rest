@@ -64,7 +64,51 @@ La réponse d'une resource paginée contient un élement ``Link`` dans les heade
   <http://1dtouch.com/divercities/capsules?lat=45.439695&long=4.3871779&page=5>; rel=\"last\""
 
 
-Endpoints
+Domaines
 =========
 
 - `Capsules <https://github.com/1dtouch/api-docs/wiki/BO-API-:-Capsules>`_
+
+
+Types génériques
+================
+
+Dans cette section sont décrit les formats JSON d'objets générique, que l'on retrouve comme propriété de plusieurs objets retournés par l'API.
+
+Opening time
+------------
+
+Représente des horaires d'ouvertures hebdomadaires. Sous la forme d'une liste de plage horaires, au maximum deux par journées.
+Ce format est celui utilisé par l'API facebook pour renvoyer les horaires d'ouverture d'une page. 
+Voir https://developers.facebook.com/docs/graph-api/reference/page, et la définiton de la propriété ``hours``.
+
+Même format utilisé par l'API principale divercities. Voir la doc ici : https://github.com/1dtouch/api-docs/wiki/DC-API-v2#opening-time
+
+::
+
+  {
+    "wed_1_open": "08:00",
+    "wed_1_close": "12:00",
+    "wed_2_open": "15:00",
+    "wed_2_close": "18:00",
+    "thu_1_open": "08:00",
+    "thu_1_close": "12:00",
+    "thu_2_open": "14:00",
+    "thu_2_close": "18:00",
+    "fri_1_open": "12:00",
+    "fri_1_close": "14:00",
+    "sat_1_open": "15:00",
+    "sat_1_close": "18:00"
+  }
+
+
+- Chaque journée peut avoir jusqu'à deux plages horaires définies (dans l'exemple ci dessus, mercredi et jeudi).
+- Dans le cas d'ouverture nocture l'un lieu, l'horaire de fermeture du lendemain est indiquée le même jour que l'horaire
+  d'ouverture. Exemple avec une ouverture dans la nuit du lundi au mardi, entre 21h et 3h :
+
+  ::
+
+    {
+      "mon_1_open": "21:00",
+      "mon_1_close": "03:00"
+    }

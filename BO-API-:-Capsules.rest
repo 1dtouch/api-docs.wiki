@@ -90,7 +90,7 @@ page en cours est renvoyé dans la propriété ``items``.
 Détail de l'objet customer
 ''''''''''''''''''''''''''
 
-::
+.. parsed-literal::
 
   {
     "id": 4,
@@ -101,7 +101,7 @@ Détail de l'objet customer
     "address": "1 rue du parc, 75002 Paris",
     "latitude": 5.42,
     "longitude": 21.22,
-    "opening_time": <opening-time>
+    "opening_time": `<opening-time> <https://github.com/1dtouch/api-docs/wiki/DC-BO-API#opening-time>`_
   }
 
 Détail d'une capsule
