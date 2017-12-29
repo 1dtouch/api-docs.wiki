@@ -39,40 +39,40 @@ Tableau de capsules, triées et paginées par date de création
   Status: 200 OK
   
   [
-  	{
-  		"id": 3,
-  		"title": "Capsule 1",
-  		"summary": "Lorem ipsum",
-  		"address": "Saint-Etienne",
-  		"latitude": 45.439695,
-  		"longitude": 4.3871779,
-  		"tags": [
-  			"Rock",
-  			"Pop"
-  		],
-  		"cover": {
-  			"small_url": "http://placehold.it/100",
-  			"medium_url": "http://placehold.it/300",
-  			"large_url": "http://placehold.it/600"
-  		}
-  	}, {
-  		"id": 4,
-  		"title": "Capsule 2",
-  		"summary": "Lorem ipsum",
-  		"address": "Paris",
-  		"latitude": 48.856614,
-  		"longitude": 2.3522219,
-  		"tags": [
-  			"Reggae",
-  			"Ragga",
-  			"Ska"
-  		],
-  		"cover": {
-  			"small_url": "http://placehold.it/100",
-  			"medium_url": "http://placehold.it/300",
-  			"large_url": "http://placehold.it/600"
-  		}
-  	}
+    {
+      "id": 3,
+      "title": "Capsule 1",
+      "summary": "Lorem ipsum",
+      "address": "Saint-Etienne",
+      "latitude": 45.439695,
+      "longitude": 4.3871779,
+      "tags": [
+        "Rock",
+        "Pop"
+      ],
+      "cover": {
+        "small_url": "http://placehold.it/100",
+        "medium_url": "http://placehold.it/300",
+        "large_url": "http://placehold.it/600"
+      }
+    }, {
+      "id": 4,
+      "title": "Capsule 2",
+      "summary": "Lorem ipsum",
+      "address": "Paris",
+      "latitude": 48.856614,
+      "longitude": 2.3522219,
+      "tags": [
+        "Reggae",
+        "Ragga",
+        "Ska"
+      ],
+      "cover": {
+        "small_url": "http://placehold.it/100",
+        "medium_url": "http://placehold.it/300",
+        "large_url": "http://placehold.it/600"
+      }
+    }
   ]
 
 Détail d'une capsule
@@ -103,56 +103,56 @@ Détail de la capsule
   Status: 200 OK
   
   {
-  	"id": 1,
-  	"title": "Capsule 1",
-  	"summary": "Lorem ispum",
-  	"description": "Lorem ipsum dolor sin amet",
-  	"address": "Saint-Etienne",
-  	"latitude": 45.439695,
-  	"longitude": 4.3871779,
-  	"tags": ["Rock", "Pop"],
-  	"cover": {
-  		"small_url": "http://placehold.it/100",
-  		"medium_url": "http://placehold.it/300",
-  		"large_url": "http://placehold.it/600"
-  	},
-  	"capsule_items": [
-  		{
-  			"id": 1,
-  			"position": 1,
-  			"description": "Lorem ipsum dolor sin amet",
-  			"resource": <resource-object>
-  		}, {
-  			"id": 2,
-  			"position": 2,
-  			"description": "Lorem ipsum dolor sin amet",
-  			"resource": <resource-object>
-  		}
-  	],
-  	"customer": {
-  		"id": 1,
-  		"name": "Customer 1",
-  		"email": "customer1@example.com",
-  		"phone": "0477329562",
-  		"website": "http://example.com",
-  		"address": "Saint-Etienne",
-  		"latitude": 45.439695,
-  		"longitude": 4.3871779,
-  		"opening_time": {
-  			"wed_1_open": "15:00",
-  			"wed_1_close": "18:00",
-  			"thu_1_open": "12:00",
-  			"thu_1_close": "14:00",
-  			"fri_1_open": "12:00",
-  			"fri_1_close": "14:00",
-  			"sat_1_open": "15:00",
-  			"sat_1_close": "18:00"
-  		}
-  	},
-  	"editorialist": {
-  		"name": "Kévin Chavanne",
-  		"email": "kevin.chavanne@gmail.com"
-  	}
+    "id": 1,
+    "title": "Capsule 1",
+    "summary": "Lorem ispum",
+    "description": "Lorem ipsum dolor sin amet",
+    "address": "Saint-Etienne",
+    "latitude": 45.439695,
+    "longitude": 4.3871779,
+    "tags": ["Rock", "Pop"],
+    "cover": {
+      "small_url": "http://placehold.it/100",
+      "medium_url": "http://placehold.it/300",
+      "large_url": "http://placehold.it/600"
+    },
+    "capsule_items": [
+      {
+        "id": 1,
+        "position": 1,
+        "description": "Lorem ipsum dolor sin amet",
+        "resource": <resource-object>
+      }, {
+        "id": 2,
+        "position": 2,
+        "description": "Lorem ipsum dolor sin amet",
+        "resource": <resource-object>
+      }
+    ],
+    "customer": {
+      "id": 1,
+      "name": "Customer 1",
+      "email": "customer1@example.com",
+      "phone": "0477329562",
+      "website": "http://example.com",
+      "address": "Saint-Etienne",
+      "latitude": 45.439695,
+      "longitude": 4.3871779,
+      "opening_time": {
+        "wed_1_open": "15:00",
+        "wed_1_close": "18:00",
+        "thu_1_open": "12:00",
+        "thu_1_close": "14:00",
+        "fri_1_open": "12:00",
+        "fri_1_close": "14:00",
+        "sat_1_open": "15:00",
+        "sat_1_close": "18:00"
+      }
+    },
+    "editorialist": {
+      "name": "Kévin Chavanne",
+      "email": "kevin.chavanne@gmail.com"
+    }
   }
 
 Où ``<resource-object>`` peut représenter plusieurs types de resources.
@@ -430,19 +430,19 @@ Création d'une capsule
   POST /bo/capsules
   
   {
-  	"capsule": {
-  		"title": "Hello",
-  		"description": "Lorem ispum dolor sin amet", 
-  		"summary": "Lorem ispum",
-  		"address": "42 rue Pablo Picasso, 42000 Saint-Etienne",
-  		"divercities_customer_id": 3,
-  		"editorialist_id": 2,
-  		"tags": ["Rock", "RnB"]
-  	},
-  	"capsule_items": [
-  		capsule_item_object,
-  		capsule_item_object
-  	]
+    "capsule": {
+      "title": "Hello",
+      "description": "Lorem ispum dolor sin amet", 
+      "summary": "Lorem ispum",
+      "address": "42 rue Pablo Picasso, 42000 Saint-Etienne",
+      "divercities_customer_id": 3,
+      "editorialist_id": 2,
+      "tags": ["Rock", "RnB"]
+    },
+    "capsule_items": [
+      capsule_item_object,
+      capsule_item_object
+    ]
   }
 
 où ``capsule_item_object`` peut être :
@@ -452,10 +452,10 @@ où ``capsule_item_object`` peut être :
 ::
 
   {
-  	"type": "playlist",
-  	"position": 0,
-  	"description": "Foobar",
-  	"url": "http://music.1dtouch.com/23432"
+    "type": "playlist",
+    "position": 0,
+    "description": "Foobar",
+    "url": "http://music.1dtouch.com/23432"
   }
 
 * Une musique :
@@ -463,13 +463,13 @@ où ``capsule_item_object`` peut être :
 ::
 
   {
-  	"type": "music",
-  	"position": 0,
-  	"description": "Foobar",
-  	"url": "http://www.soundcloud.com/23432",
-  	"author": "Gramatik",
-  	"duration": 228,
-  	"remote_illustration_url": "http://unsplash.it/200/200
+    "type": "music",
+    "position": 0,
+    "description": "Foobar",
+    "url": "http://www.soundcloud.com/23432",
+    "author": "Gramatik",
+    "duration": 228,
+    "remote_illustration_url": "http://unsplash.it/200/200
   }
 
 * Un livre : 
@@ -477,12 +477,12 @@ où ``capsule_item_object`` peut être :
 ::
 
   {
-  	"type": "book",
-  	"position": 0,
-  	"description": "Foobar",
-  	"url": "http://www.galimard.fr/example",
-  	"author": "Jean Paul Sartre",
-  	"remote_illustration_url": "http://unsplash.it/200/200
+    "type": "book",
+    "position": 0,
+    "description": "Foobar",
+    "url": "http://www.galimard.fr/example",
+    "author": "Jean Paul Sartre",
+    "remote_illustration_url": "http://unsplash.it/200/200
   }
 
 * Un podcast : 
@@ -490,14 +490,14 @@ où ``capsule_item_object`` peut être :
 ::
 
   {
-  	"type": "podcast",
-  	"position": 0,
-  	"description": "Foobar",
-  	"url": "http://www.podcast.fr/example",
-  	"author": "John Doe",
-  	"remote_illustration_url": "http://unsplash.it/200/200,
-  	"podcast_name": "Example de nom de podcast",
-  	"duration": 2245
+    "type": "podcast",
+    "position": 0,
+    "description": "Foobar",
+    "url": "http://www.podcast.fr/example",
+    "author": "John Doe",
+    "remote_illustration_url": "http://unsplash.it/200/200,
+    "podcast_name": "Example de nom de podcast",
+    "duration": 2245
   }
 
 * Une BD, un manga : 
@@ -505,12 +505,12 @@ où ``capsule_item_object`` peut être :
 ::
 
   {
-  	"type": "comic",
-  	"position": 0,
-  	"description": "Foobar",
-  	"url": "http://www.comic.fr/example",
-  	"author": "Uderzo",
-  	"remote_illustration_url": "http://unsplash.it/200/200
+    "type": "comic",
+    "position": 0,
+    "description": "Foobar",
+    "url": "http://www.comic.fr/example",
+    "author": "Uderzo",
+    "remote_illustration_url": "http://unsplash.it/200/200
   }
 
 * Une photographie : 
@@ -518,12 +518,12 @@ où ``capsule_item_object`` peut être :
 ::
 
   {
-  	"type": "phography",
-  	"position": 0,
-  	"description": "Foobar",
-  	"url": "http://www.pictures.fr/example",
-  	"author": "Hamilton",
-  	"remote_illustration_url": "http://unsplash.it/200/200
+    "type": "phography",
+    "position": 0,
+    "description": "Foobar",
+    "url": "http://www.pictures.fr/example",
+    "author": "Hamilton",
+    "remote_illustration_url": "http://unsplash.it/200/200
   }
 
 * Un article : 
@@ -531,12 +531,12 @@ où ``capsule_item_object`` peut être :
 ::
 
   {
-  	"type": "article",
-  	"position": 0,
-  	"description": "Foobar",
-  	"url": "http://www.lemonde.fr/example",
-  	"author": "JC",
-  	"remote_illustration_url": "http://unsplash.it/200/200
+    "type": "article",
+    "position": 0,
+    "description": "Foobar",
+    "url": "http://www.lemonde.fr/example",
+    "author": "JC",
+    "remote_illustration_url": "http://unsplash.it/200/200
   }
 
 * Une vidéo : 
@@ -544,13 +544,13 @@ où ``capsule_item_object`` peut être :
 ::
 
   {
-  	"type": "video",
-  	"position": 0,
-  	"description": "Foobar",
-  	"url": "http://www.youtube.com/1232531",
-  	"author": "An author",
-  	"remote_illustration_url": "http://unsplash.it/200/200,
-  	"duration": 235
+    "type": "video",
+    "position": 0,
+    "description": "Foobar",
+    "url": "http://www.youtube.com/1232531",
+    "author": "An author",
+    "remote_illustration_url": "http://unsplash.it/200/200,
+    "duration": 235
   }
 
 * Un jeux vidéo : 
@@ -558,12 +558,12 @@ où ``capsule_item_object`` peut être :
 ::
 
   {
-  	"type": "video_game",
-  	"position": 0,
-  	"description": "Foobar",
-  	"url": "http://www.videogame.com/example",
-  	"author": "Game author",
-  	"remote_illustration_url": "http://unsplash.it/200/200
+    "type": "video_game",
+    "position": 0,
+    "description": "Foobar",
+    "url": "http://www.videogame.com/example",
+    "author": "Game author",
+    "remote_illustration_url": "http://unsplash.it/200/200
   }
 
 Paramètres
@@ -643,17 +643,17 @@ Réponse
   400 Bad Request
   
   {
-  	'errors': {
-  		'capsule': {
-  			'description': ['doit être rempli(e)'],
-  			'position': ['doit être rempli(e)']
-  		},
-  		'capsule_items': {
-  			'0': {
-  				'url': ['doit être rempli(e)']
-  			}
-  		}
-  	}
+    'errors': {
+      'capsule': {
+        'description': ['doit être rempli(e)'],
+        'position': ['doit être rempli(e)']
+      },
+      'capsule_items': {
+        '0': {
+          'url': ['doit être rempli(e)']
+        }
+      }
+    }
   }
 
 
