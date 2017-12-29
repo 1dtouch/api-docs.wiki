@@ -48,8 +48,8 @@ page en cours est renvoyé dans la propriété ``items``.
   
   {
     "meta": {
-      "total": 54 /* total number of capsules that match the query, independently of the number of element returned in one page */
-      "lastPage": 2 /* Index of the last page */
+      "total": 54 // total number of capsules that match the query, independently of the number of element returned in one page 
+      "lastPage": 2 // Index of the last page 
     },
     "items": [{
       "id": 3,
