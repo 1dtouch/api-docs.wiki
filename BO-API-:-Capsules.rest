@@ -355,7 +355,7 @@ latitude(*)             number    Obligatoire si ``manual_gps_coordinates`` vaut
 longitude(*)            number    Obligatoire si ``manual_gps_coordinates`` vaut ``true``. Ignoré sinon.
 website                 string    Site web
 phone                   string    Téléphone
-original_cover_url      string    URL de l'image a utiliser comme couverture de la capsule. Cette image sera copiée sur notre serveur et traitée.
+original_cover_url*     string    URL de l'image a utiliser comme couverture de la capsule. Cette image sera copiée sur notre serveur et traitée.
                                   Le traitement de l'image est asynchrone. Voir l'objet retourné en réponse à la requête pour faire un suivi du
                                   traitement et gérer les erreurs éventuelles.
 opening_time            object    Voir `opening time <https://github.com/1dtouch/api-docs/wiki/DC-BO-API#opening-time>`_
@@ -423,7 +423,9 @@ podcast_name            string    Seulement pour le type ``podcast``
 Réponse
 """""""
 
-Si les données envoyées sont correctes :
+
+En cas de succès
+''''''''''''''''
 
 ::
 
@@ -435,8 +437,14 @@ Si les données envoyées sont correctes :
     "summary": "a summary",
     "description": "a description",
     "address": "address",
+    "phone": "+33656161616",
+    "website": "http://client.com/capsule",
+    "manual_gps_coordinates": true,
     "latitude": 45.5122005,
     "longitude": -122.6770026,
+    "liked": true,
+    "highlighted": false,
+    "facebook_page_url": "http://facebook.com/mapage",
     "customer": {
       "id": 8,
       "name": "Customer"
@@ -445,19 +453,28 @@ Si les données envoyées sont correctes :
       "id": 8,
       "name": "John Doe"
     },
-    "tags": [],
+    "tags": ["Rock", "Paris"],
     "cover": {
-      "original_url": "image.com",
-      "small_url": "image.com",
-      "medium_url": "image.com",
-      "large_url": "image.com"
+      "upload_job_id": 54
     },
     "capsule_items": [<...>],
-    "liked": false,
-    "highlighted": false
+    "opening_time": `<opening-time> <https://github.com/1dtouch/api-docs/wiki/DC-BO-API#opening-time>`_,
+    "is_always_open": false,
+    "map_icon_id": 6
   }
 
-* Si les données envoyées sont incorrectes, les erreurs correspondantes sont renvoyées :
+Toutes les propriétés correspondent à celles données en requête (voir le détail de la section Requête pour le détail de chacune
+des propriétés).
+
+**Particularité** la propriété ``cover[upload_job_id]`` : le traitement de l'image de couverture est asynchrone. Cette propriété
+donne donc un identifiant de job qui permet de suivre (polling) le statut du job qui traite l'image. 
+Voir `Jobs asynchrones <https://github.com/1dtouch/api-docs/wiki/DC-BO-API#jobs-asynchrones>`_
+
+
+En cas d'erreur
+'''''''''''''''
+
+Si les données envoyées par la requête sont incorrectes, les erreurs correspondantes sont renvoyées :
 
 ::
 
@@ -476,6 +493,9 @@ Si les données envoyées sont correctes :
       }
     }
   }
+
+Une erreur inattendue peut produire un retour avec le status HTTP 500. Ce n'est pas un cas normal, et cela devrait demander
+à être débugger.
 
 Obtenir les données pour la création d'une capsule
 --------------------------------------------------

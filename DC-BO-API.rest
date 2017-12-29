@@ -64,6 +64,11 @@ La réponse d'une resource paginée contient un élement ``Link`` dans les heade
   <http://1dtouch.com/divercities/capsules?lat=45.439695&long=4.3871779&page=5>; rel=\"last\""
 
 
+Jobs asynchrones
+----------------
+
+TODO
+
 Domaines
 =========
 
