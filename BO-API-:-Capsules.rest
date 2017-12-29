@@ -150,12 +150,12 @@ Détail de la capsule
         "id": 1,
         "position": 1,
         "description": "Lorem ipsum dolor sin amet",
-        "resource": <resource-object>
+        "resource": `<resource-object> <Capsule item resource object_>`_
       }, {
         "id": 2,
         "position": 2,
         "description": "Lorem ipsum dolor sin amet",
-        "resource": <resource-object>
+        "resource": `<resource-object> <Capsule item resource object_>`_
       }
     ],
     "customer": `<customer> <Détail de l'objet customer_>`_,
