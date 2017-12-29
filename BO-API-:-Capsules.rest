@@ -401,6 +401,9 @@ Pour une resource externe :
   }
 
 Détail des propriétés de l'objet capsule item à créer. 
+'''''''''''''''''''''''''''''''''''''''''''''''''''''''
+
+- **Propriétés communes :**
 
 ======================= ========= ================= 
 Nom                     Type      Description
@@ -412,13 +415,20 @@ position                number    Position de l'item au sein de la liste des cap
 description             string    Description 
 url                     string    URL de la resource. Dans le cas d'une ``playlist``, sert à lier en interne avec la playlist 1D touch (accès direct
                                   aux tracks). Dans le cas d'une resource externe, l'URL sera ouverte dans le navigateur par l'application.
-author                  string    Sauf pour le type ``playlist``.
+======================= ========= ================= 
+
+
+
+- **Propriétés propres aux resources externes :**
+
+======================= ========= ================= 
+Nom                     Type      Description
+======================= ========= ================= 
+author                  string    Auteur
 remote_illustration_url string    URL de l'image à utiliser comme illustration pour l'item.
 duration                number    Seulement pour les types ``music``, ``video`` et ``podcast``. Durée du media en secondes.
 podcast_name            string    Seulement pour le type ``podcast``
 ======================= ========= ================= 
-
-
 
 Réponse
 """""""
