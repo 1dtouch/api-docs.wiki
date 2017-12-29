@@ -287,8 +287,9 @@ last_facebook_error     string    Si la récupération des données depuis la pa
                                   le texte d'erreur est indiqué par ce paramètre.
 manual_gps_coordinates  boolean   Si ``true``, les valeurs des coordonnées gps (``latitude`` et ``longitude``) sont spécifiées manuellement. Sinon, 
                                   elles sont calculées automatiquement à partir de la valeur de ``address``.
-map_icon_id             number    Identifiant de l'objet MapIcon associé à la capsule. C'est l'icone qui apparaîtra sur la carte dans l'application.
-                                  Ces icônes sont prédéfinies dans la database et identifiable par un ID.
+map_icon_id             number    Identifiant de l'objet `MapIcon <https://github.com/1dtouch/api-docs/wiki/BO-API-:-Map-icons>`_ associé à la capsule. 
+                                  C'est l'icone qui apparaîtra sur la carte dans l'application.  Ces icônes sont prédéfinies dans la database et 
+                                  identifiable par un ID.
 ======================= ========= ================= 
 
 
