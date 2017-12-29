@@ -140,7 +140,7 @@ Détail de la capsule
     "longitude": 4.3871779,
     "liked": true,
     "highlighted": false,
-    "opening_time": `<opening-time> <https://github.com/1dtouch/api-docs/wiki/DC-BO-API#opening-time>`_
+    "opening_time": `<opening-time> <https://github.com/1dtouch/api-docs/wiki/DC-BO-API#opening-time>`_,
     "is_always_open": false,
     "map_icon_id": 45
     "tags": ["Rock", "Pop"],
@@ -240,7 +240,7 @@ Détail de la capsule
       "id": 65,
       "title": "Mon parcours"
     },
-    "opening_time": `<opening-time> <https://github.com/1dtouch/api-docs/wiki/DC-BO-API#opening-time>`_
+    "opening_time": `<opening-time> <https://github.com/1dtouch/api-docs/wiki/DC-BO-API#opening-time>`_,
     "is_always_open": false,
     "facebook_page_url": "http://facebook.com/mapage",
     "latitude": 45.439695,
@@ -296,6 +296,9 @@ map_icon_id             number    Identifiant de l'objet `MapIcon <https://githu
 Création d'une capsule
 ----------------------
 
+Requête
+"""""""
+
 ::
 
   POST /bo/capsules
@@ -306,19 +309,72 @@ Création d'une capsule
       "description": "Lorem ispum dolor sin amet", 
       "summary": "Lorem ispum",
       "address": "42 rue Pablo Picasso, 42000 Saint-Etienne",
+      "aasm_state": "draft",
+      "facebook_page_url": "http://facebook.com/mapage",
+      "manual_gps_coordinates": true,
+      "latitude": 5.22,
+      "longitude": 32.11,
+      "website": "http://monsite.com",
+      "phone": "+336254126",
+      "map_icon_id": 6,
       "divercities_customer_id": 3,
       "editorialist_id": 2,
-      "tags": ["Rock", "RnB"]
+      "original_cover_url": "http://domain.com/image.png",
+      "opening_time": `<opening-time> <https://github.com/1dtouch/api-docs/wiki/DC-BO-API#opening-time>`_,
+      "is_always_open": false,
+      "liked": true,
+      "highlighted": false,
+      "tags": ["Rock", "RnB"],
+      "categories": ["Théatre", "Festival"],
     },
     "capsule_items": [
-      capsule_item_object,
-      capsule_item_object
+      <capsule_item_object>,
+      ...
     ]
   }
 
-où ``capsule_item_object`` peut être :
 
-* Une playlist 1D touch :
+Détail des propriétés de l'objet "capsule" :
+
+Les propriétés marquées d'un ``*`` sont obligatoires, les autres facultatives.
+
+======================= ========= ================= 
+Nom                     Type      Description
+======================= ========= ================= 
+title*                  string    Titre
+description*            string    Description
+address*                string    Adresse
+aasm_state              string    Statut d'éditorialisation de la capsule. Valeur parmi ``draft``, ``need_validation`` et ``active``. Valeur
+                                  par défaut : ``draft``.
+facebook_page_url       string    URL de la page facebook liée à la capsule. Cette URL sert à récupérer certaines informations (opening time,
+                                  évènements) automatiquement depuis la page facebook. Il est donc important que l'URL soit valide et pointe 
+                                  vers une page facebook du bon type.
+manual_gps_coordinates  boolean   Valeur par défaut : ``false``. Si ``true``, les valeurs des coordonnées gps (``latitude`` et ``longitude``) 
+                                  sont spécifiées manuellement. Sinon, elles sont calculées automatiquement à partir de la valeur de ``address``.
+latitude(*)             number    Obligatoire si ``manual_gps_coordinates`` vaut ``true``. Ignoré sinon.
+longitude(*)            number    Obligatoire si ``manual_gps_coordinates`` vaut ``true``. Ignoré sinon.
+website                 string    Site web
+phone                   string    Téléphone
+original_cover_url      string    URL de l'image a utiliser comme couverture de la capsule. Cette image sera copiée sur notre serveur et traitée.
+                                  Le traitement de l'image est asynchrone. Voir l'objet retourné en réponse à la requête pour faire un suivi du
+                                  traitement et gérer les erreurs éventuelles.
+opening_time            object    Voir `opening time <https://github.com/1dtouch/api-docs/wiki/DC-BO-API#opening-time>`_
+is_always_open          boolean   Indique si le lieu de la capsule est toujours ouvert (auquel cas, bypass opening_time)
+liked                   boolean   Indique si la capsule fait partie de la catégorie "Coups de cœur" de la homepage de l'application (attention, 
+                                  à ne pas confondre avec le concept de like utilisateur)
+highlighted             boolean   Indique si la capsule fait partie de la catégorie "À la une" de la homepage de l'application.
+tags                    array     Tableau de strings. Associe chaque tag à la capsule (peu importe si le tag est déjà existant ou non).
+categories              array     Tableau de strings. Associe des catégories à la capsule. Attention, seules des catégories existantes peuvent
+                                  être utilisées. (Voir `Obtenir les données pour la création d'une capsule`_).
+capsule_items           array     Tableau des contenus pour la capsule. Voir `Capsule item object à créer`_
+======================= ========= ================= 
+
+Capsule item object à créer
+"""""""""""""""""""""""""""
+
+Le format dépend du type de resource à associer au capsule item à créer.
+
+Pour une playlist 1D touch : 
 
 ::
 
@@ -329,7 +385,7 @@ où ``capsule_item_object`` peut être :
     "url": "http://music.1dtouch.com/23432"
   }
 
-* Une musique :
+Pour une resource externe :
 
 ::
 
@@ -340,140 +396,34 @@ où ``capsule_item_object`` peut être :
     "url": "http://www.soundcloud.com/23432",
     "author": "Gramatik",
     "duration": 228,
-    "remote_illustration_url": "http://unsplash.it/200/200
-  }
-
-* Un livre : 
-
-::
-
-  {
-    "type": "book",
-    "position": 0,
-    "description": "Foobar",
-    "url": "http://www.galimard.fr/example",
-    "author": "Jean Paul Sartre",
-    "remote_illustration_url": "http://unsplash.it/200/200
-  }
-
-* Un podcast : 
-
-::
-
-  {
-    "type": "podcast",
-    "position": 0,
-    "description": "Foobar",
-    "url": "http://www.podcast.fr/example",
-    "author": "John Doe",
     "remote_illustration_url": "http://unsplash.it/200/200,
-    "podcast_name": "Example de nom de podcast",
-    "duration": 2245
+    "podcast_name": "mon podcast"
   }
 
-* Une BD, un manga : 
+Détail des propriétés de l'objet capsule item à créer. 
 
-::
-
-  {
-    "type": "comic",
-    "position": 0,
-    "description": "Foobar",
-    "url": "http://www.comic.fr/example",
-    "author": "Uderzo",
-    "remote_illustration_url": "http://unsplash.it/200/200
-  }
-
-* Une photographie : 
-
-::
-
-  {
-    "type": "phography",
-    "position": 0,
-    "description": "Foobar",
-    "url": "http://www.pictures.fr/example",
-    "author": "Hamilton",
-    "remote_illustration_url": "http://unsplash.it/200/200
-  }
-
-* Un article : 
-
-::
-
-  {
-    "type": "article",
-    "position": 0,
-    "description": "Foobar",
-    "url": "http://www.lemonde.fr/example",
-    "author": "JC",
-    "remote_illustration_url": "http://unsplash.it/200/200
-  }
-
-* Une vidéo : 
-
-::
-
-  {
-    "type": "video",
-    "position": 0,
-    "description": "Foobar",
-    "url": "http://www.youtube.com/1232531",
-    "author": "An author",
-    "remote_illustration_url": "http://unsplash.it/200/200,
-    "duration": 235
-  }
-
-* Un jeux vidéo : 
-
-::
-
-  {
-    "type": "video_game",
-    "position": 0,
-    "description": "Foobar",
-    "url": "http://www.videogame.com/example",
-    "author": "Game author",
-    "remote_illustration_url": "http://unsplash.it/200/200
-  }
-
-Paramètres
-""""""""""
-
-* Pour la capsule
+======================= ========= ================= 
+Nom                     Type      Description
+======================= ========= ================= 
+type                    string    Le type de resource. Valeur parmi  ``playlist``, ``article``, ``book``, ``comic``, ``music``, ``photography``, 
+                                  ``podcast``, ``video``, ``video_game``.  Le type donné impacte le reste des paramètres à fournir pour l'objet
+                                  capsule item (certains paramètres sont propres à certains types).
+position                number    Position de l'item au sein de la liste des capsule items (détermine l'ordre d'affichage dans l'application).
+description             string    Description 
+url                     string    URL de la resource. Dans le cas d'une ``playlist``, sert à lier en interne avec la playlist 1D touch (accès direct
+                                  aux tracks). Dans le cas d'une resource externe, l'URL sera ouverte dans le navigateur par l'application.
+author                  string    Sauf pour le type ``playlist``.
+remote_illustration_url string    URL de l'image à utiliser comme illustration pour l'item.
+duration                number    Seulement pour les types ``music``, ``video`` et ``podcast``. Durée du media en secondes.
+podcast_name            string    Seulement pour le type ``podcast``
+======================= ========= ================= 
 
 
-================================= ========= =============================
-Nom                               Type      Description  
-================================= ========= =============================
-capsule[title]                    string    Titre de la capsule  
-capsule[description]              string    Description de la capsule  
-capsule[summary]                  string    Résumé de la capsule  
-capsule[divercities_customer_id]  string    Identifiant du client à qui cette capsule est rattachée 
-capsule[editorialist_id]          string    Identifiant de l'éditorialiste qui devra valider cette capsule  
-capsule[tags]                     [string]  Tableau de tags  
-================================= ========= ==============================
-
-* Pour les capsule items
-
-======================================== ========= =============================
-Nom                                      Type      Description  
-======================================== ========= =============================
-capsule_items[type]                      string    Parmis ``playlist``, ``music``, ``book``, ``comic``, ``video``, ``photography``, 
-                                                   ``video_game``, ``podcast``, et ``article`` 
-capsule_items[description]               string    Description de l'item  
-capsule_items[position]                  integer   Position de l'item dans la capsule  
-capsule_items[url]                       string    Url de l'item associé 
-capsule_items[author]                    string    (Pas obligatoire lorsque type vaut 'playlist') Auteur  
-capsule_items[remote_illustration_url]   string    (Pas obligatoire lorsque type = 'playlist') Url de l'illustration  
-capsule_items[duration]                  integer   (Obligatoire seulement lorsque type vaut ``music``, ``video`` ou ``podcast`` ) Durée en secondes  
-capsule_items[podcast_name]              string    (Obligatoire seulement lorsque type vaut 'podcast') Nom du podcast  
-======================================== ========= =============================
 
 Réponse
 """""""
 
-* Si les données envoyées sont correctes :
+Si les données envoyées sont correctes :
 
 ::
 
@@ -527,7 +477,10 @@ Réponse
     }
   }
 
+Obtenir les données pour la création d'une capsule
+--------------------------------------------------
 
+TODO
 
 Child Capsules
 ==============
