@@ -179,7 +179,97 @@ Où ``<resource-object>`` peut représenter plusieurs types de resources.
 Détail d'une capsule pour l'édition
 -----------------------------------
 
-todo
+Retourne les données d'une capsule en particulier. Les données renvoyées par ce endpoint ont spécifiquement pour but de fournir le nécessaire
+pour initialiser le formulaire d'édition d'une capsule dans le backoffice. Pour afficher un aperçu d'une capsule, sans objectif de l'éditer,
+mieux vaut utiliser le endpoint `Détail d'une capsule`_.
+
+::
+
+  GET /bo/capsules/:id/edit
+
+Paramètres
+""""""""""
+
+=== ==== ============== 
+Nom Type Description  
+=== ==== ============== 
+id  int  Identifiant de la capsule  
+=== ==== ============== 
+
+Réponse
+"""""""
+
+Détail de la capsule
+
+.. parsed-literal::
+
+  Status: 200 OK
+  
+  {
+    "id": 1,
+    "title": "Capsule 1",
+    "summary": "Lorem ispum",
+    "description": "Lorem ipsum dolor sin amet",
+    "address": "Saint-Etienne",
+    "phone": "+33656161616",
+    "website": "http://client.com/capsule",
+    "tags": ["Rock", "Pop"],
+    "categories": [{id: 5, text: "Festival"}, ...]
+    "original_cover_url": "http://domain.com/image.png",
+    "capsule_items": [
+      {
+        "id": 1,
+        "position": 1,
+        "description": "Lorem ipsum dolor sin amet",
+        "resource": `<resource-object> <Capsule item resource object_>`_
+      }, 
+      ...
+    ],
+    "customer": {
+      "id": 54,
+      "name": "Mon client"
+    },
+    "editorialist": {
+      "id": 4,
+      "name": "Kévin Chavanne"
+    },
+    "aasm_state": "draft",
+    "liked": true,
+    "highlighted": false,
+    "journey": {
+      "id": 65,
+      "title": "Mon parcours"
+    },
+    "opening_time": `<opening-time> <https://github.com/1dtouch/api-docs/wiki/DC-BO-API#opening-time>`_
+    "is_always_open": false,
+    "facebook_page_url": "http://facebook.com/mapage",
+    "latitude": 45.439695,
+    "longitude": 4.3871779,
+    "manual_gps_coordinates": false,
+    "cover": `<cover> <https://github.com/1dtouch/api-docs/wiki/DC-BO-API#cover>`_,
+    "map_icon_id": 45,
+    "last_facebook_error": "La page facebook n'existe pas",
+    "children_capsules_count": 5
+  }
+
+Détail des propriétés :
+
+==================== ========= ================= 
+Nom                  Type      Description
+==================== ========= ================= 
+original_cover_url   string    URL de l'image qui a servi d'original pour la couverture de la capsule. Cette image est a priori
+                               hébergée indépendamment. Si tout se passe bien, l'image a été copié sur notre propre serveur après 
+                               sauvegarde de la capsule (c'est cette version que nous contrôlons qui est utilisée). On garde néanmoins
+                               l'info de l'URL d'origine, afin de détecter un changement d'image (l'éditorialiste indique une nouvelle URL).
+capsule_items        array     Le contenu de la capsule. C'est un tableau de plusieurs éléments, qui sont positionnés grâce à leur propriété
+                               ``position``. Le contenu de chaque item est décrit par la propriété ``resource``.
+                               Où ``<resource-object>`` peut représenter plusieurs types de resources.
+                               
+                               - Soit un contenu provenant d'1D touch. Pour le moment, ca ne peut être qu'une playlist. Dans ce cas là, 
+                                 le champ ``provider`` de l'objet resource vaudra ``1D touch``, et le champ ``resource_type`` vaudra ``playlist``. 
+                               - Soit un contenu provenant de l'exterieur. Dans ce cas là, le champ ``provider`` vaudra ``Other``, et le 
+                                 champ ``resource_type`` prendra une valeur parmis : ``article``, ``book``, ``comic``, ``music``, ``photography``, 
+                                 ``podcast``, ``video``, ``video_game``. 
 
 Création d'une capsule
 ----------------------
