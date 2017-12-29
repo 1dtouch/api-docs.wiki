@@ -839,6 +839,9 @@ Quelques objets JSON génériques qui sont utilisé au sein du JSON retourné pa
 Capsule item resource object
 ----------------------------
 
+.. contents:: 
+  :local:
+  :backlinks: none
 
 
 Playlist 1D touch
