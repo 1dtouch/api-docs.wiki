@@ -112,3 +112,16 @@ Même format utilisé par l'API principale divercities. Voir la doc ici : https:
       "mon_1_open": "21:00",
       "mon_1_close": "03:00"
     }
+
+Cover
+-----
+
+::
+
+  {
+    "small_url": "http://server.com/img_sm.png",
+    "medium_url": "http://server.com/img_md.png",
+    "large_url": "http://server.com/img_lg.png",
+    "xlarge_url": "http://server.com/img_xl.png"
+  }
+

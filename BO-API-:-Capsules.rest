@@ -75,12 +75,7 @@ page en cours est renvoyé dans la propriété ``items``.
       },
       "created_at": "2012-04-23T18:25:43.511Z",
       "aasm_state": "draft",
-      "cover": {
-        "small_url": "http://server.com/img_sm.png",
-        "medium_url": "http://server.com/img_md.png",
-        "large_url": "http://server.com/img_lg.png",
-        "xlarge_url": "http://server.com/img_xl.png"
-      }
+      "cover": `<cover> <https://github.com/1dtouch/api-docs/wiki/DC-BO-API#cover>`_
     }, 
     ... 
     ]
@@ -127,7 +122,7 @@ Réponse
 
 Détail de la capsule
 
-::
+.. parsed-literal::
 
   Status: 200 OK
   
@@ -137,14 +132,17 @@ Détail de la capsule
     "summary": "Lorem ispum",
     "description": "Lorem ipsum dolor sin amet",
     "address": "Saint-Etienne",
+    "website": "http://client.com/capsule",
+    "phone": "+33656161616",
     "latitude": 45.439695,
     "longitude": 4.3871779,
+    "liked": true,
+    "highlighted": false,
+    "opening_time": `<opening-time> <https://github.com/1dtouch/api-docs/wiki/DC-BO-API#opening-time>`_
+    "is_always_open": false,
+    "map_icon_id": 45
     "tags": ["Rock", "Pop"],
-    "cover": {
-      "small_url": "http://placehold.it/100",
-      "medium_url": "http://placehold.it/300",
-      "large_url": "http://placehold.it/600"
-    },
+    "cover": `<cover> <https://github.com/1dtouch/api-docs/wiki/DC-BO-API#cover>`_,
     "capsule_items": [
       {
         "id": 1,
@@ -158,27 +156,9 @@ Détail de la capsule
         "resource": <resource-object>
       }
     ],
-    "customer": {
-      "id": 1,
-      "name": "Customer 1",
-      "email": "customer1@example.com",
-      "phone": "0477329562",
-      "website": "http://example.com",
-      "address": "Saint-Etienne",
-      "latitude": 45.439695,
-      "longitude": 4.3871779,
-      "opening_time": {
-        "wed_1_open": "15:00",
-        "wed_1_close": "18:00",
-        "thu_1_open": "12:00",
-        "thu_1_close": "14:00",
-        "fri_1_open": "12:00",
-        "fri_1_close": "14:00",
-        "sat_1_open": "15:00",
-        "sat_1_close": "18:00"
-      }
-    },
+    "customer": `<customer> <Détail de l'objet customer_>`_,
     "editorialist": {
+      "id": 4,
       "name": "Kévin Chavanne",
       "email": "kevin.chavanne@gmail.com"
     }
