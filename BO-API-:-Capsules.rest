@@ -437,7 +437,7 @@ Réponse
 En cas de succès
 ''''''''''''''''
 
-::
+.. parsed-literal::
 
   201 Created
   
