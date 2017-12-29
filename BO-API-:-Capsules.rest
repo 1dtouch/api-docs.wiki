@@ -299,7 +299,7 @@ Création d'une capsule
 Requête
 """""""
 
-::
+.. parsed-literal::
 
   POST /bo/capsules
   
