@@ -102,7 +102,9 @@ Détail de l'objet customer
 Détail d'une capsule
 --------------------
 
-Retourne une capsule en particulier
+Retourne une capsule en particulier.
+
+**Note :** Ce endpoint est obsolète et n'est pas utilisé par le back office actuellement. Voir plutot `Détail d'une capsule pour l'édition`_.
 
 ::
 
@@ -430,6 +432,12 @@ Où ``<resource-object>`` peut représenter plusieurs types de resources.
         "author": "John Doe"
       }
    }
+
+
+Détail d'une capsule pour l'édition
+-----------------------------------
+
+todo
 
 Création d'une capsule
 ----------------------
