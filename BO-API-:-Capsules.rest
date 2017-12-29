@@ -254,25 +254,42 @@ Détail de la capsule
 
 Détail des propriétés :
 
-==================== ========= ================= 
-Nom                  Type      Description
-==================== ========= ================= 
-original_cover_url   string    URL de l'image qui a servi d'original pour la couverture de la capsule. Cette image est a priori
-                               hébergée indépendamment. Si tout se passe bien, l'image a été copié sur notre propre serveur après 
-                               sauvegarde de la capsule (c'est cette version que nous contrôlons qui est utilisée). On garde néanmoins
-                               l'info de l'URL d'origine, afin de détecter un changement d'image (l'éditorialiste indique une nouvelle URL).
-capsule_items        array     Le contenu de la capsule. C'est un tableau de plusieurs éléments, qui sont positionnés grâce à leur propriété
-                               ``position``. Le contenu de chaque item est décrit par la propriété ``resource``.
-                               Où ``<resource-object>`` peut représenter plusieurs types de resources.
-                               
-                               - Soit un contenu provenant d'1D touch. Pour le moment, ca ne peut être qu'une playlist. Dans ce cas là, 
-                                 le champ ``provider`` de l'objet resource vaudra ``1D touch``, et le champ ``resource_type`` vaudra ``playlist``. 
-                               - Soit un contenu provenant de l'exterieur. Dans ce cas là, le champ ``provider`` vaudra ``Other``, et le 
-                                 champ ``resource_type`` prendra une valeur parmis : ``article``, ``book``, ``comic``, ``music``, ``photography``, 
-                                 ``podcast``, ``video``, ``video_game``. 
+======================= ========= ================= 
+Nom                     Type      Description
+======================= ========= ================= 
+original_cover_url      string    URL de l'image qui a servi d'original pour la couverture de la capsule. Cette image est a priori
+                                  hébergée indépendamment. Si tout se passe bien, l'image a été copié sur notre propre serveur après 
+                                  sauvegarde de la capsule (c'est cette version que nous contrôlons qui est utilisée). On garde néanmoins
+                                  l'info de l'URL d'origine, afin de détecter un changement d'image (l'éditorialiste indique une nouvelle URL).
+capsule_items           array     Le contenu de la capsule. C'est un tableau de plusieurs éléments, qui sont positionnés grâce à leur propriété
+                                  ``position``. Le contenu de chaque item est décrit par la propriété ``resource``.
+                                  Où ``<resource-object>`` peut représenter plusieurs types de resources.
+                                  
+                                  - Soit un contenu provenant d'1D touch. Pour le moment, ca ne peut être qu'une playlist. Dans ce cas là, 
+                                    le champ ``provider`` de l'objet resource vaudra ``1D touch``, et le champ ``resource_type`` vaudra ``playlist``. 
+                                  - Soit un contenu provenant de l'exterieur. Dans ce cas là, le champ ``provider`` vaudra ``Other``, et le 
+                                    champ ``resource_type`` prendra une valeur parmis : ``article``, ``book``, ``comic``, ``music``, ``photography``, 
+                                    ``podcast``, ``video``, ``video_game``. 
 
-                               `Voir le détail des objets resource <Capsule item resource object_>`_
-==================== ========= ================= 
+                                  `Voir le détail des objets resource <Capsule item resource object_>`_
+aasm_state              string    Statut d'éditorialisation de la capsule. Prend les valeurs parmi ``draft``, ``need_validation`` et ``active``.
+liked                   boolean   Indique si la capsule fait partie de la catégorie "Coups de cœur" de la homepage de l'application (attention, 
+                                  à ne pas confondre avec le concept de like utilisateur)
+highlighted             boolean   Indique si la capsule fait partie de la catégorie "À la une" de la homepage de l'application.
+journey                 object    Si la capsule fait partie d'un parcours, identifiants de ce parcours. Vaut ``null`` si la capsule ne fait 
+                                  pas partie d'un parcours.
+opening_time            object    Voir `opening time <https://github.com/1dtouch/api-docs/wiki/DC-BO-API#opening-time>`_
+is_always_open          boolean   Indique si le lieu de la capsule est toujours ouvert (auquel cas, bypass opening_time)
+facebook_page_url       string    URL de la page facebook liée à la capsule. Cette URL sert à récupérer certaines informations (opening time,
+                                  évènements) automatiquement depuis la page facebook. Il est donc important que l'URL soit valide et pointe 
+                                  vers une page facebook du bon type.
+last_facebook_error     string    Si la récupération des données depuis la page facebook indiquée a produit une erreur (processus asynchron), 
+                                  le texte d'erreur est indiqué par ce paramètre.
+manual_gps_coordinates  boolean   Si ``true``, les valeurs des coordonnées gps (``latitude`` et ``longitude``) sont spécifiées manuellement. Sinon, 
+                                  elles sont calculées automatiquement à partir de la valeur de ``address``.
+map_icon_id             number    Identifiant de l'objet MapIcon associé à la capsule. C'est l'icone qui apparaîtra sur la carte dans l'application.
+                                  Ces icônes sont prédéfinies dans la database et identifiable par un ID.
+======================= ========= ================= 
 
 
 Création d'une capsule
