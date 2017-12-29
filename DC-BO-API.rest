@@ -67,4 +67,4 @@ La réponse d'une resource paginée contient un élement ``Link`` dans les heade
 Endpoints
 =========
 
-- `Capsules <BO-API-:-Capsules>`_
+- `Capsules <https://github.com/1dtouch/api-docs/wiki/BO-API-:-Capsules>`_
