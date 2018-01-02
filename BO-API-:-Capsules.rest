@@ -691,6 +691,14 @@ Cependant, il y a certains points propres à la mise à jour d'une capsule à pr
   une requête d'édition de capsule, avec la propriété ``"capsule_items": []`` supprime l'ensemble des capsule items de la capsule.
   
 
+Suppression d'une capsule
+-------------------------
+
+::
+
+  DELETE /bo/capsules/:id
+
+
 Child Capsules
 ==============
 
@@ -981,3 +989,133 @@ Propriétés spécifiques : ``duration``, ``podcast_name``
     "author": ""
   }
 
+
+Commentaires liés à une capsule
+===============================
+
+Le backoffice offre la possibilité aux éditorialistes de mettre des commentaires sur la fiche d'édition d'une capsule.
+
+Lister les commentaires liés à une capsule
+------------------------------------------
+
+::
+
+  GET /bo/capsules/:capsule_id/comments
+
+Réponse 
+""""""""
+
+::
+
+  STATUS 200
+
+  [{
+    "id": 54,
+    "comment": "Contenu du commentaire",
+    "created_at": "2012-04-23T18:25:43.511Z",
+    "user": {
+      "id": 63,
+      "name": "John Doe"
+    }
+  },
+  ...
+  ]
+
+
+Créer un commentaire
+--------------------
+
+::
+
+  POST /bo/capsules/:capsule_id/comments
+
+  {
+    "comment": {
+      "comment": "Contenu du commentaire"
+    }
+  } 
+
+
+Réponse
+"""""""
+
+Succès : 
+
+::
+
+  STATUS 201
+
+  {
+    "id": 54,
+    "comment": "Contenu du commentaire",
+    "created_at": "2012-04-23T18:25:43.511Z",
+    "user": {
+      "id": 63,
+      "name": "John Doe"
+    }
+  }
+
+Erreur sur les données en entrée :
+
+::
+
+  STATUS 400
+
+  {
+    "comment": {
+      "comment": "doit être rempli(e)"
+    } 
+  }
+
+Éditer un commentaire
+---------------------
+
+::
+
+  PUT /bo/capsules/comments/:comment_id
+
+  {
+    "comment": {
+      "comment": "Contenu du commentaire"
+    }
+  } 
+
+
+Réponse
+"""""""
+
+Succès : 
+
+::
+
+  STATUS 200
+
+  {
+    "id": 54,
+    "comment": "Contenu du commentaire",
+    "created_at": "2012-04-23T18:25:43.511Z",
+    "user": {
+      "id": 63,
+      "name": "John Doe"
+    }
+  }
+
+Erreur sur les données en entrée :
+
+::
+
+  STATUS 400
+
+  {
+    "comment": {
+      "comment": "doit être rempli(e)"
+    } 
+  }
+
+
+Supprimer un commentaire
+------------------------
+
+::
+  
+  DELETE /bo/capsules/comments/:comment_id
