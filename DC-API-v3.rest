@@ -87,7 +87,7 @@ Status: 200 OK
       "latitude": 45.439695,
       "longitude": 4.3871779,
       "is_always_open": false,
-      "opening_time": `<opening-time> <Opening time_>`_
+      "opening_time": `<opening-time> <https://github.com/1dtouch/api-docs/wiki/DC-API-v2#opening-time>`_
     },
     "editorialist": {
       "name": "Kévin Chavanne",
