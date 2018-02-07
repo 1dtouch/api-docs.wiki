@@ -45,7 +45,7 @@ Status: 200 OK
     "website": "http://example.com",
     "portal_url": "https://kiosque.divercities.eu/myportal",
     "is_always_open": false,
-    "opening_time": `<opening-time> <Opening time_>`_,
+    "opening_time": `<opening-time> <https://github.com/1dtouch/api-docs/wiki/DC-API-v2#opening-time>`_,
     "distance": "3.0988493",
     "latitude": 45.439695,
     "longitude": 4.3871779,
@@ -72,7 +72,7 @@ Status: 200 OK
         "id": 2,
         "position": 2,
         "description": "Lorem ipsum dolor sin amet",
-        "resource": `<resource-object> <Resource object (capsule item)_>`_
+        "resource": `<resource-object> <https://github.com/1dtouch/api-docs/wiki/DC-API-v2#resource-object-capsule-item>`_
       }
     ],
     "favorited": false,
@@ -94,7 +94,7 @@ Status: 200 OK
       "email": "kevin.chavanne@gmail.com"
     },
     "seven_days_events": [
-      `<event> <Event_>`_,
+      `<event> <https://github.com/1dtouch/api-docs/wiki/DC-API-v2#event>`_,
       ...
     ],
     "journey": {    /* Can be null if not part of a journey \*/
@@ -119,7 +119,7 @@ Status: 200 OK
   }
 
 
-- Détail de l'objet `<resource-object> <Resource object (capsule item)_>`_ (propriété d'un object ``capsule_item``) 
-- Détail de l'object `<opening-time> <Opening time_>`_
-- Détail de l'object `<event> <Event_>`_
+- Détail de l'objet `<resource-object> <https://github.com/1dtouch/api-docs/wiki/DC-API-v2#resource-object-capsule-item>`_ (propriété d'un object ``capsule_item``) 
+- Détail de l'object `<opening-time> <https://github.com/1dtouch/api-docs/wiki/DC-API-v2#opening-time>`_
+- Détail de l'object `<event> <https://github.com/1dtouch/api-docs/wiki/DC-API-v2#event>`_
 
