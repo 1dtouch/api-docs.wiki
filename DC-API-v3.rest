@@ -1,0 +1,125 @@
+
+.. contents:: Table des matières
+  :backlinks: none
+  :depth: 2
+
+
+Capsules
+========
+
+
+Détail d'une capsule
+--------------------
+
+Retourne une capsule en particulier
+
+``GET /v3/capsules/:id?lat={latitude}&long={longitude}``
+
+Paramètres
+''''''''''
+====== ====== =======
+Nom    Type   Description  
+====== ====== =======
+lat    float  Latitude de l'utisateur 
+long   float  Longitude de l'utilisateur 
+id     int    Identifiant de la capsule  
+====== ====== =======
+
+Note : La latitude et la longitude de l'utilisateur sont obligatoire, pour calculer la distance entre la capsule et l'utilisateur
+
+Réponse
+'''''''
+
+
+Status: 200 OK
+
+.. parsed-literal::
+
+  {
+    "id": 1,
+    "title": "Capsule 1",
+    "summary": "Lorem ispum",
+    "description": "Lorem ipsum dolor sin amet",
+    "address": "Saint-Etienne",
+    "phone": "0477329562",
+    "website": "http://example.com",
+    "portal_url": "https://kiosque.divercities.eu/myportal",
+    "is_always_open": false,
+    "opening_time": `<opening-time> <Opening time_>`_,
+    "distance": "3.0988493",
+    "latitude": 45.439695,
+    "longitude": 4.3871779,
+    "categories": ["Cinéma", "Exploration urbaine"],
+    "tags": ["Rock", "Pop"],
+    "resource_types": [ "video", "playlist" ],
+    "icon": {
+      "pink": "http://marker.com/icon_pink",
+      "black": "http://marker.com/icon_black",
+      "gray": "http://marker.com/icon_gray"
+    },
+    "cover": {
+      "small_url": "http://cover.com/small",
+      "medium_url": "http://cover.com/medium",
+      "large_url": "http://cover.com/large"
+    },
+    "capsule_items": [
+      {
+        "id": 1,
+        "position": 1,
+        "description": "Lorem ipsum dolor sin amet",
+        "resource": <resource-object>
+      }, {
+        "id": 2,
+        "position": 2,
+        "description": "Lorem ipsum dolor sin amet",
+        "resource": `<resource-object> <Resource object (capsule item)_>`_
+      }
+    ],
+    "favorited": false,
+    "like_status": <"liked"\|"disliked"\|null>,
+    "customer": {
+      "id": 1,
+      "name": "Customer 1",
+      "email": "customer1@example.com",
+      "phone": "0477329562",
+      "website": "http://example.com",
+      "address": "Saint-Etienne",
+      "latitude": 45.439695,
+      "longitude": 4.3871779,
+      "is_always_open": false,
+      "opening_time": `<opening-time> <Opening time_>`_
+    },
+    "editorialist": {
+      "name": "Kévin Chavanne",
+      "email": "kevin.chavanne@gmail.com"
+    },
+    "seven_days_events": [
+      `<event> <Event_>`_,
+      ...
+    ],
+    "journey": {    /* Can be null if not part of a journey \*/
+      "id": 15,
+      "title": "mon parcours",
+      "editorialist": {
+        "name": "William",
+        "email": "william@1d-lab.eu"
+      },
+      "cover": {
+        "small_url": "http://cover.com/small",
+        "medium_url": "http://cover.com/medium",
+        "large_url": "http://cover.com/large"
+      },  
+      "nb_capsules": 6,
+      "city": {
+        "name": "Paris",
+        "formatted_address": "Paris, France",
+        "place_id": "ChIJD7fiBh9u5kcRYJSMaMOCCwQ"
+      }
+    }
+  }
+
+
+- Détail de l'objet `<resource-object> <Resource object (capsule item)_>`_ (propriété d'un object ``capsule_item``) 
+- Détail de l'object `<opening-time> <Opening time_>`_
+- Détail de l'object `<event> <Event_>`_
+
