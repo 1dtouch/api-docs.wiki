@@ -7,15 +7,6 @@ Général
 =======
 
 
-Faire tourner l'API en local
-----------------------------
-
-.. FIXME
-
-T'as juste à cloner 1D touch music, te mettre sur la branche ``divercities``, puis de démarrer un serveur avec ``rails s`` ou ``foreman start`` selon tes préférences.
-
-Pour ajouter des données de seed, tu peux lancer la task ``rake divercities:seed`` (il faut par contre que tu demarre redis, sinon t'auras une erreur). Ca créera plusieurs choses, dont des capsules, des clients, et un utilisateur dont tu devra garder les tokens (qui s'afficheront à la fin de la tâche dans la console) pour l'authentification.
-
 Authentification
 ----------------
 

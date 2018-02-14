@@ -213,6 +213,7 @@ Détail de la capsule
     "address": "Saint-Etienne",
     "phone": "+33656161616",
     "website": "http://client.com/capsule",
+    "portal_url": "http://divercities.eu/myportal",
     "tags": ["Rock", "Pop"],
     "categories": [{id: 5, text: "Festival"}, ...]
     "original_cover_url": "http://domain.com/image.png",
@@ -315,6 +316,7 @@ Requête
       "latitude": 5.22,
       "longitude": 32.11,
       "website": "http://monsite.com",
+      "portal_url": "http://divercities.eu/myportal",
       "phone": "+336254126",
       "map_icon_id": 6,
       "divercities_customer_id": 3,
@@ -354,6 +356,7 @@ manual_gps_coordinates    boolean   Valeur par défaut : ``false``. Si ``true``,
 latitude(*)               number    Obligatoire si ``manual_gps_coordinates`` vaut ``true``. Ignoré sinon.
 longitude(*)              number    Obligatoire si ``manual_gps_coordinates`` vaut ``true``. Ignoré sinon.
 website                   string    Site web
+portal_url                string    URL du portail du kiosque Divercities
 phone                     string    Téléphone
 map_icon_id*              number    ID de l'objet `MapIcon <https://github.com/1dtouch/api-docs/wiki/BO-API-:-Map-icons>`_ associé à la capsule. 
                                     C'est l'icone qui apparaîtra sur la carte dans l'application.  
@@ -453,6 +456,7 @@ En cas de succès
     "address": "address",
     "phone": "+33656161616",
     "website": "http://client.com/capsule",
+    "portal_url": "http://divercities.eu/myportal",
     "manual_gps_coordinates": true,
     "latitude": 45.5122005,
     "longitude": -122.6770026,
@@ -603,6 +607,7 @@ Requête
       "latitude": 5.22,
       "longitude": 32.11,
       "website": "http://monsite.com",
+      "portal_url": "http://divercities.eu/myportal",
       "phone": "+336254126",
       "map_icon_id": 6,
       "divercities_customer_id": 3,
@@ -641,6 +646,7 @@ manual_gps_coordinates    boolean   Valeur par défaut : ``false``. Si ``true``,
 latitude                  number    Obligatoire si ``manual_gps_coordinates`` vaut ``true``. Ignoré sinon.
 longitude                 number    Obligatoire si ``manual_gps_coordinates`` vaut ``true``. Ignoré sinon.
 website                   string    Site web
+portal_url                string    URL du portail du kiosque Divercities
 phone                     string    Téléphone
 map_icon_id               number    ID de l'objet `MapIcon <https://github.com/1dtouch/api-docs/wiki/BO-API-:-Map-icons>`_ associé à la capsule. 
                                     C'est l'icone qui apparaîtra sur la carte dans l'application.  
@@ -699,6 +705,19 @@ Suppression d'une capsule
   DELETE /bo/capsules/:id
 
 
+Changer l'état de publication d'une capsule
+-------------------------------------------
+
+::
+
+  /bo/capsules/:id/<publication_action>
+
+
+Avec <publication_action> une des valeurs suivantes : ``publish``, ``unpublish``, ``submit_for_review``. Ce qui permet respectivement
+de transitionner la capsule vers l'état ``active`` (action publish) ou ``need_validation`` (action ``unpublish`` pour une capsule déjà active,
+ou l'action ``submit_for_review`` pour une capsule à l'état brouillon ``draft``).
+
+
 Child Capsules
 ==============
 
@@ -734,7 +753,9 @@ Tableau contenant la liste des child capsules. Les éléments sont triés par da
     "address": "1 rue du parc, 69500 Bron",
     "manual_gps_coordinates": false,
     "latitude": 4.22,
-    "longitude": 31.565 
+    "longitude": 31.565,
+    "website": "http://mysit.com",
+    "portal_url": "http://divercities.eu/myportal"
   }, 
   ...
   ]
@@ -757,7 +778,9 @@ Crée plusieurs child capsule pour la capsule parent spécifiée.
       "address": "nouvelle adresse",
       "manual_gps_coordinates": true,
       "latitude": 4.22,
-      "longitude": 31.565 
+      "longitude": 31.565,
+      "website": "http://mysit.com",
+      "portal_url": "http://divercities.eu/myportal"
     },
     ...]
   }
@@ -778,6 +801,8 @@ children[][latitude]               number  Coordonnée GPS latitude de la capsul
                                            Dans le cas contraire, ce paramètre est ignoré et n'a pas d'effet 
 children[][longitude]              number  Coordonnée GPS longitude de la capsule (obligatoire si ``manual_gps_coordinates`` vaut ``true``. 
                                            Dans le cas contraire, ce paramètre est ignoré et n'a pas d'effet 
+children[][website]                string  Facultatif
+children[][portal_url]             string  Facultatif
 ================================== ======= ==============
 
 Réponse
@@ -794,7 +819,9 @@ Réponse
     "address": "nouvelle adresse",
     "manual_gps_coordinates": true,
     "latitude": 4.22,
-    "longitude": 31.565 
+    "longitude": 31.565,
+    "website": "http://mysit.com",
+    "portal_url": "http://divercities.eu/myportal"
   }, 
   ...
   ]
@@ -984,6 +1011,7 @@ Supprimer un commentaire
   
   DELETE /bo/capsules/comments/:comment_id
 
+
 Objets génériques
 =================
 
@@ -1118,4 +1146,6 @@ Propriétés spécifiques : ``duration``, ``podcast_name``
     "podcast_name": "Trottoir d'à côté",
     "author": ""
   }
+
+
 
