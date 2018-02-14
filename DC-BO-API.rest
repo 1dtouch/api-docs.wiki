@@ -64,6 +64,7 @@ Domaines
 =========
 
 - `Capsules <https://github.com/1dtouch/api-docs/wiki/BO-API-:-Capsules>`_
+- `Customers <https://github.com/1dtouch/api-docs/wiki/BO-API-:-Customers>`_
 - `Map icons <https://github.com/1dtouch/api-docs/wiki/BO-API-:-Map-icons>`_
 
 

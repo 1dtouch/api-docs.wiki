@@ -9,4 +9,147 @@
 Customers
 =========
 
+Détail d'un customer
+--------------------
+
+::
+
+  GET /bo/customers/:id
+
+
+Réponse
+"""""""
+
+
+.. parsed-literal::
+
+  {
+    "id": 1,
+    "name": "Client",
+    "email": "client@host.com",
+    "phone": "+33254254154",
+    "website": "http://client.com",
+    "address": "14 rue de la poste, Paris",
+    "latitude": 2.33,
+    "longitude": 45.2,
+    "opening_time": `<opening-time> <https://github.com/1dtouch/api-docs/wiki/DC-BO-API#opening-time>`_,
+    "facebook_page_url": "http://facebook.com/client",
+    "last_facebook_error": "La page facebook n'existe pas"
+  }
+
+Détail des propriétés :
+
+======================= ========= ================= 
+Nom                     Type      Description
+======================= ========= ================= 
+opening_time            object    Voir `opening time <https://github.com/1dtouch/api-docs/wiki/DC-BO-API#opening-time>`_
+facebook_page_url       string    URL de la page facebook liée à la capsule. Cette URL sert à récupérer certaines informations (opening time)
+                                  automatiquement depuis la page facebook. Il est donc important que l'URL soit valide et pointe 
+                                  vers une page facebook du bon type.
+last_facebook_error     string    Si la récupération des données depuis la page facebook indiquée a produit une erreur (processus asynchron), 
+                                  le texte d'erreur est indiqué par ce paramètre.
+======================= ========= ================= 
+
+Création d'un customer
+----------------------
+
+Requête
+"""""""
+
+::
+
+  POST /bo/customers
+
+  {
+    "customer": {
+      "name": "Client",
+      "address": "14 rue de la poste, Paris",
+      "email": "client@host.com",
+      "phone": "+33254254154",
+      "website": "http://client.com",
+      "facebook_page_url": "http://facebook.com/client",
+    }
+  }
+
+Détail des propriétés de l'objet "customer" :
+
+Les propriétés marquées d'un ``*`` sont obligatoires, les autres facultatives.
+
+========================= ========= ================= 
+Nom                       Type      Description
+========================= ========= ================= 
+name*                     string    Nom
+address*                  string    Adresse. Les coordonnées du client sont déterminées à partir de l'adresse, il est donc important qu'elle soit
+                                    valide.
+email                     string    Email
+facebook_page_url         string    URL de la page facebook liée à la capsule. Cette URL sert à récupérer certaines informations (opening time)
+                                    automatiquement depuis la page facebook. Il est donc important que l'URL soit valide et pointe 
+                                    vers une page facebook du bon type.
+website                   string    Site web
+phone                     string    Téléphone
+========================= ========= ================= 
+
+
+Réponse
+"""""""
+
+En cas de succès
+''''''''''''''''
+
+.. parsed-literal::
+
+  {
+    "id": 1,
+    "name": "Client",
+    "email": "client@host.com",
+    "phone": "+33254254154",
+    "website": "http://client.com",
+    "address": "14 rue de la poste, Paris",
+    "latitude": 2.33,
+    "longitude": 45.2,
+    "opening_time": `<opening-time> <https://github.com/1dtouch/api-docs/wiki/DC-BO-API#opening-time>`_,
+    "facebook_page_url": "http://facebook.com/client",
+    "last_facebook_error": "La page facebook n'existe pas"
+  }
+
+
+Note : la valeur pour ``opening_time`` est récupérée depuis la page facebook fournie. Cette récupération se fait de façon asynchrone,
+donc même si la page facebook contient des horaires valides, l'objet ``opening_time`` ne sera pas défini lors du retour de la requête de création
+du customer.
+
+En cas d'erreur
+'''''''''''''''
+
+Si les données envoyées par la requête sont incorrectes, les erreurs correspondantes sont renvoyées :
+
+::
+
+  400 Bad Request
+  
+  {
+    'errors': {
+      'customer': {
+        'name': ['doit être rempli(e)'],
+        'address': ['doit être rempli(e)']
+      }
+    }
+  }
+
+Une erreur inattendue peut produire un retour avec le status HTTP 500. Ce n'est pas un cas normal, et cela devrait demander
+à être débugger.
+
+Édition d'un customer
+---------------------
+
+::
+
+  PUT /bo/customers/:id
+
+
+Suppression d'un customer
+-------------------------
+
+::
+  
+  DELETE /bo/customers/:id
 
