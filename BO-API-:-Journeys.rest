@@ -1,0 +1,207 @@
+`Retour à la page principale, API BO <https://github.com/1dtouch/api-docs/wiki/DC-BO-API#endpoints>`_
+
+
+.. contents:: Table des matières
+  :backlinks: none
+  :depth: 2
+
+Journeys
+========
+
+
+Liste des journeys
+------------------
+
+Retourne la liste des parcours par ordre de date de création
+Cette resource est `paginée <https://github.com/1dtouch/api-docs/wiki/DC-BO-API#pagination>`_
+
+::
+
+  GET /bo/journeys
+
+Paramètres
+""""""""""
+
+========== ======== ====================
+Nom        Type     Description  
+========== ======== ====================
+state      string   [FACULTATIF] Filtre les parcours selon leur état. Valeur de l'état parmi ``draft`` and ``active`` .
+========== ======== ====================
+
+Note: voir aussi les paramètres propres à l'`authentification <https://github.com/1dtouch/api-docs/wiki/DC-BO-API#authentification>`_ et la `pagination <https://github.com/1dtouch/api-docs/wiki/DC-BO-API#pagination>`_.
+
+
+Réponse
+"""""""
+
+Tableau de parcours, triées et `paginées <https://github.com/1dtouch/api-docs/wiki/DC-BO-API#pagination>`_ par date de création. 
+
+.. parsed-literal::
+
+  [{
+    "id": 12,
+    "title": "Mon parcours",
+    "summary": "Un résumé",
+    "descrpition": "Description du parcours",
+    "cover": `<cover> <https://github.com/1dtouch/api-docs/wiki/DC-BO-API#cover>`_,
+    "created_at": "2012-04-23T18:25:43.511Z",
+    "updated_at": "2012-04-23T18:25:43.511Z",
+    "nb_capsules": 5,
+    "aasm_state": "active",
+    "customer": `<customer> <Détail de l'objet customer_>`_
+  },
+    ...
+  ]
+
+
+Détail d'un journey
+-------------------
+
+::
+
+  GET /bo/journeys/:id
+
+
+Réponse
+"""""""
+
+.. parsed-literal::
+
+  {
+    "id": 12,
+    "title": "Mon parcours",
+    "summary": "Un résumé",
+    "descrpition": "Description du parcours",
+    "cover": `<cover> <https://github.com/1dtouch/api-docs/wiki/DC-BO-API#cover>`_,
+    "created_at": "2012-04-23T18:25:43.511Z",
+    "updated_at": "2012-04-23T18:25:43.511Z",
+    "liked": true,
+    "highlighted": false,
+    "customer": `<customer> <Détail de l'objet customer_>`_,
+    "capsules": [<capsule>, ...],
+    "editorialist": {
+      "id": 4,
+      "name": "Kévin Chavanne",
+      "email": "kevin.chavanne@gmail.com"
+    },
+    "city": {
+      "id": 32,
+      "place_id": "aGVsbG8K",
+      "name": "Paris",
+      "formatted_address": "Paris, France"
+    }
+  }
+
+Les objets capsule renvoyés au sein de la propriété ``"capsules"`` sont au même format que l'objet capsule
+renvoyé par le endpoint `<Détail d'une capsule> <https://github.com/1dtouch/api-docs/wiki/BO-API-:-Capsules#detail-d-une-capsule>`_
+
+Détail de l'objet customer
+''''''''''''''''''''''''''
+
+.. parsed-literal::
+
+  {
+    "id": 4,
+    "name": "Mon client",
+    "email": "mon.client@mail.com",
+    "phone": "+33654785411",
+    "website": "http://monclient.com",
+    "address": "1 rue du parc, 75002 Paris",
+    "latitude": 5.42,
+    "longitude": 21.22,
+    "opening_time": `<opening-time> <https://github.com/1dtouch/api-docs/wiki/DC-BO-API#opening-time>`_
+  }
+
+
+Détail d'un journey pour l'édition
+----------------------------------
+
+::
+
+  GET /bo/journeys/:id/edit
+
+
+Réponse
+"""""""
+
+.. parsed-literal::
+
+  {
+    "id": 12,
+    "title": "Mon parcours",
+    "summary": "Un résumé",
+    "descrpition": "Description du parcours",
+    "original_cover_url": "http://imagehost.com/image.png",
+    "created_at": "2012-04-23T18:25:43.511Z",
+    "updated_at": "2012-04-23T18:25:43.511Z",
+    "liked": true,
+    "highlighted": false,
+    "aasm_state": "draft",
+    "divercities_customer_id": 35,
+    "editorialist_id": 22,
+    "city_id": 21,
+    "cover": `<cover> <https://github.com/1dtouch/api-docs/wiki/DC-BO-API#cover>`_,
+    "capsules": [`<capsule> Détail d'un objet capsule_>`_, ...]
+  }
+
+Détail d'un objet capsule
+'''''''''''''''''''''''''
+
+.. parsed-literal:: 
+
+    {
+      "id": 3,
+      "title": "Capsule 1",
+      "summary": "Lorem ipsum",
+      "address": "Saint-Etienne",
+      "latitude": 45.439695,
+      "longitude": 4.3871779,
+      "tags": [
+        "Rock",
+        "Pop"
+      ],
+      "customer": `<customer> <Détail de l'objet customer_>`_,
+      "editorialist": {
+        "id": 545,
+        "name": "John Doe",
+        "email": "john@company.com"
+      },
+      "creator": {
+        "id": 542,
+        "name": "Jane Doe",
+        "email": "jane@company.com"
+      },
+      "created_at": "2012-04-23T18:25:43.511Z",
+      "aasm_state": "draft",
+      "cover": `<cover> <https://github.com/1dtouch/api-docs/wiki/DC-BO-API#cover>`_
+    }
+
+Détail des propriétés :
+
+======================= ========= ================= 
+Nom                     Type      Description
+======================= ========= ================= 
+original_cover_url      string    URL de l'image qui a servi d'original pour la couverture du parcours. Cette image est a priori
+                                  hébergée indépendamment. Si tout se passe bien, l'image a été copié sur notre propre serveur après 
+                                  sauvegarde de la capsule (c'est cette version que nous contrôlons qui est utilisée). On garde néanmoins
+                                  l'info de l'URL d'origine, afin de détecter un changement d'image (l'éditorialiste indique une nouvelle URL).
+aasm_state              string    Statut d'éditorialisation de la capsule. Prend les valeurs parmi ``draft`` et ``active``.
+liked                   boolean   Indique si la capsule fait partie de la catégorie "Coups de cœur" de la homepage de l'application (attention, 
+                                  à ne pas confondre avec le concept de like utilisateur)
+highlighted             boolean   Indique si la capsule fait partie de la catégorie "À la une" de la homepage de l'application.
+city_id                 number    ID pour indiquer la ville auquel le parcours est rattaché. Les villes sont stockées dans la base de données 
+                                  et se voient donc attribuer un ID.
+======================= ========= ================= 
+
+
+Créer un journey
+----------------
+
+Éditer un journey
+-----------------
+
+Obtenir les données pour la création d'un journey
+-------------------------------------------------
+
+Changer l'état de publication d'un journey
+------------------------------------------

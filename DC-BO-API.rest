@@ -60,12 +60,14 @@ Jobs asynchrones
 
 TODO
 
-Domaines
-=========
+Endpoints groupés par thématique
+================================
 
 - `Capsules <https://github.com/1dtouch/api-docs/wiki/BO-API-:-Capsules>`_
 - `Customers <https://github.com/1dtouch/api-docs/wiki/BO-API-:-Customers>`_
+- `Journeys <https://github.com/1dtouch/api-docs/wiki/BO-API-:-Journeys>`_
 - `Map icons <https://github.com/1dtouch/api-docs/wiki/BO-API-:-Map-icons>`_
+- `Divers <https://github.com/1dtouch/api-docs/wiki/BO-API-:-Divers>`_
 
 
 Types génériques

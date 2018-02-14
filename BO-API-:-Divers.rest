@@ -1,0 +1,49 @@
+`Retour à la page principale, API BO <https://github.com/1dtouch/api-docs/wiki/DC-BO-API#endpoints>`_
+
+
+.. contents:: Table des matières
+  :backlinks: none
+  :depth: 2
+
+
+Tags
+====
+
+Liste des tags existants (les tags peuvent être associés aux capsules)
+
+::
+
+  GET /bo/tags
+
+Réponse
+"""""""
+
+::
+
+  [{
+    "id": 654,
+    "value": "festival"
+  }, {
+    ...
+  }]
+
+Catégories
+""""""""""
+
+Liste des catégories existantes. Les catégories peuvent être associées aux capsules.
+
+::
+
+  GET /bo/categories
+
+Réponse
+"""""""
+
+::
+
+  [{
+    "id": 12,
+    "value": "library"
+  }, {
+    ...
+  }]

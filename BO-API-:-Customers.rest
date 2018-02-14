@@ -146,6 +146,8 @@ Une erreur inattendue peut produire un retour avec le status HTTP 500. Ce n'est 
   PUT /bo/customers/:id
 
 
+Voir `Création d'un customer`_ les paramètres et le format de réponse sont les même.
+
 Suppression d'un customer
 -------------------------
 
