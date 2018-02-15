@@ -16,7 +16,7 @@ Liste des tags existants (les tags peuvent être associés aux capsules)
   GET /bo/tags
 
 Réponse
-"""""""
+-------
 
 ::
 
@@ -37,7 +37,7 @@ Liste des catégories existantes. Les catégories peuvent être associées aux c
   GET /bo/categories
 
 Réponse
-"""""""
+-------
 
 ::
 
@@ -52,3 +52,90 @@ Réponse
 
 Villes
 ======
+
+Les données des villes sont récupérées via Google Places. Pour des besoins de requêtage (pouvoir savoir quels
+parcours sont rattachés à quelle ville, obtenir immédiatement les données d'une ville sans faire de requête à Google Places à chaque
+fois), on stocke les villes et leur données dans un modèle dans notre base de données. Chaque ville se voit donc attribuer, en plus
+de son ID google place, un ID local propre à nous.
+
+Lister les villes
+-----------------
+
+::
+
+  GET /bo/cities
+
+
+Réponse
+"""""""
+
+
+::
+
+    [{
+      "id": 32,
+      "place_id": "aGVsbG8K",
+      "name": "Paris",
+      "formatted_address": "Paris, France"
+    },
+      ...
+    ]
+
+Détail des propriétés d'un object city.
+
+========================================== ========= ================= 
+Nom                                        Type      Description
+========================================== ========= ================= 
+id                                         number    ID local
+place_id                                   string    ID Google Place
+name                                       string    Équivalent du paramètre ``name`` renvoyé par Google Places
+formatted_address                          string    Équivalent du paramètre ``formatted_address`` renvoyé par Google Places
+========================================== ========= ================= 
+
+Créer une ville
+---------------
+
+Requête
+"""""""
+
+::
+
+  POST /bo/cities
+
+  {
+    "place_id": "aGVsbG8K"
+  }
+
+``place_id`` est l'identifiant de la ville par Google Places. Il faut en frontend utiliser l'API de Google Places (ou Google Maps) 
+afin de récupérer le place_id de la ville voulue. Attention, Google Places fournit des ``place_id`` pour d'autres entités géographiques
+qui ne sont pas forcément des villes. Si le ``place_id`` fourni pour la création ne correspond pas à une ville, la requête échoue.
+Il faut que le tableau ``types`` renvoyé par Google Place contienne le type ``locality``.
+
+Réponse
+"""""""
+
+En cas de succès
+
+::    
+    
+  STATUS 200
+
+  {
+    "id": 32,
+    "place_id": "aGVsbG8K",
+    "name": "Paris",
+    "formatted_address": "Paris, France"
+  }
+
+En cas d'erreur 
+
+::
+
+  STATUS 400
+
+  {
+    "place_id": "ne représente pas une ville"
+  }
+  
+  
+  
