@@ -245,7 +245,7 @@ city_id                                    number    ID de la ville à laquelle 
                                                      voir la liste des villes existantes renvoyées par le 
                                                      endpoint `Obtenir les données pour la création d'un journey`_. Si la ville n'existe pas déjà,
                                                      il faut la créer, et un ID se verra attribué. Voir les endpoints de 
-                                                     `gestion des villes <https://github.com/1dtouch/api-docs/wiki/BO-API-:-Divers#Villes>`_.
+                                                     `gestion des villes <https://github.com/1dtouch/api-docs/wiki/BO-API-:-Divers#villes>`_.
 liked                                      boolean   Indique si le parcours fait partie de la catégorie "Coups de cœur" de la homepage de l'application (attention, 
                                                      à ne pas confondre avec le concept de like utilisateur)
 highlighted                                boolean   Indique si le parcours fait partie de la catégorie "À la une" de la homepage de l'application.
