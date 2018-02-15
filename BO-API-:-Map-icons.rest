@@ -1,1 +1,52 @@
-todo
+`Retour à la page principale, API BO <https://github.com/1dtouch/api-docs/wiki/DC-BO-API#endpoints>`_
+
+
+.. contents:: Table des matières
+  :backlinks: none
+  :depth: 1
+
+Les objets "map icon" sont associés aux capsules (chaque capsule a une icône). C'est l'icône qui sera affichée sur 
+la carte dans l'application Divercities pour localiser la capsule. 
+
+Lister les icones
+=================
+
+::
+  
+  GET /bo/map_icons
+
+Réponse
+-------
+
+::
+    
+  [{
+    "id": 2,
+    "label": "library",
+    "pink_url": "http://domain.com/pink.png",
+    "gray_url": "http://domain.com/gray.png"
+  },
+    ...
+  ]
+
+
+Obtenir le détail d'une icone
+=============================
+
+Ce endpoint ne fournit pas de données supplémentaire par rapport à `Lister les icones`_. 
+
+::
+
+  GET /bo/map_icons/:id
+
+Réponse
+-------
+
+::
+    
+  {
+    "id": 2,
+    "label": "library",
+    "pink_url": "http://domain.com/pink.png",
+    "gray_url": "http://domain.com/gray.png"
+  }
