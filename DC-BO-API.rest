@@ -58,7 +58,42 @@ La réponse d'une resource paginée contient un élement ``Link`` dans les heade
 Jobs asynchrones
 ----------------
 
-TODO
+Certaines opérations déclenchées par des requêtes à l'API sont asynchrones. (Upload d'image par exemple). Quand c'est le cas,
+un job ID est renvoyé en réponse à la requête, qui permet de checker le status d'avancement du job qui gère l'opération 
+de façon asynchrone. Ce qui permet de mettre en place un mécanisme d'attente en frontend.
+
+Le endpoint suivant permet d'obtenir le statut d'un job à partir de son ID.
+
+
+::
+
+  GET /bo/job_status/:id
+
+Réponse
+"""""""
+
+::
+    
+  {
+    "id": 24,
+    "status": "completed",
+    "num": 100,
+    "total": 100,
+    "message": ""
+  }
+
+
+Détail des paramètres de l'objet de retour
+
+=========================== ======= ===============
+Nom                         Type    Description
+=========================== ======= ===============
+id                          number  Job ID
+status                      string  Valeur parmi ``"queued"``, ``"working"``, ``"completed"``, ``"failed"``, ``"killed"``. 
+num                         number  Nombre indiquant la progression du job (sur le total indiqué)
+total                       number  Total pour la progression
+message                     string  En cas d'erreur, message d'erreur
+=========================== ======= ===============
 
 Endpoints groupés par thématique
 ================================
