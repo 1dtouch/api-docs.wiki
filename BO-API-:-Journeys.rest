@@ -42,7 +42,7 @@ Tableau de parcours, triées et `paginées <https://github.com/1dtouch/api-docs/
     "id": 12,
     "title": "Mon parcours",
     "summary": "Un résumé",
-    "descrpition": "Description du parcours",
+    "description": "Description du parcours",
     "cover": `<cover> <https://github.com/1dtouch/api-docs/wiki/DC-BO-API#cover>`_,
     "created_at": "2012-04-23T18:25:43.511Z",
     "updated_at": "2012-04-23T18:25:43.511Z",
@@ -71,7 +71,7 @@ Réponse
     "id": 12,
     "title": "Mon parcours",
     "summary": "Un résumé",
-    "descrpition": "Description du parcours",
+    "description": "Description du parcours",
     "cover": `<cover> <https://github.com/1dtouch/api-docs/wiki/DC-BO-API#cover>`_,
     "created_at": "2012-04-23T18:25:43.511Z",
     "updated_at": "2012-04-23T18:25:43.511Z",
@@ -130,7 +130,7 @@ Réponse
     "id": 12,
     "title": "Mon parcours",
     "summary": "Un résumé",
-    "descrpition": "Description du parcours",
+    "description": "Description du parcours",
     "original_cover_url": "http://imagehost.com/image.png",
     "created_at": "2012-04-23T18:25:43.511Z",
     "updated_at": "2012-04-23T18:25:43.511Z",
@@ -197,8 +197,103 @@ city_id                 number    ID pour indiquer la ville auquel le parcours e
 Créer un journey
 ----------------
 
+Requête
+"""""""
+
+.. parsed-literal::
+
+  POST /bo/journeys
+
+  {
+    "journey": {
+    "title": "Mon parcours",
+    "summary": "Un résumé",
+    "description": "Description du parcours",
+    "divercities_customer_id": 35,
+    "editorialist_id": 22,
+    "original_cover_url": "http://imagehost.com/image.png",
+    "city_id": 54,
+    "liked": true,
+    "highlighted": false,
+    },
+    "journey_items": [{
+      "divercities_capsule_id": 12,
+      "position": 0
+    },
+      ...
+    ]
+  }   
+
+
+Détail des propriétés de l'objet "capsule" :
+
+Les propriétés marquées d'un ``*`` sont obligatoires, les autres facultatives.
+
+========================================== ========= ================= 
+Nom                                        Type      Description
+========================================== ========= ================= 
+title*                                     string    Titre
+summary*                                   string    Résumé
+description*                               string    Description
+divercities_customer_id*                   number    ID du client à associer au parcours
+editorialist_id*                           number    ID de l'editorialiste à associer au parcours
+original_cover_url                         string    URL de l'image a utiliser comme couverture du parcours. Cette image sera copiée sur notre serveur et traitée.
+                                                     Le traitement de l'image est asynchrone. Voir l'objet retourné en réponse à la requête pour faire un suivi du
+                                                     traitement et gérer les erreurs éventuelles.
+liked                                      boolean   Indique si le parcours fait partie de la catégorie "Coups de cœur" de la homepage de l'application (attention, 
+                                                     à ne pas confondre avec le concept de like utilisateur)
+highlighted                                boolean   Indique si le parcours fait partie de la catégorie "À la une" de la homepage de l'application.
+journey_items                              array     Liste des capsules faisant partie du parcours
+journey_items[][divercities_capsule_id]    number    ID de la capsule
+journey_items[][position]                  number    Position de la capsule au sein du parcours 
+========================================== ========= ================= 
+
+Réponse
+"""""""
+
+.. parsed-literal::
+
+
+  {
+    "id": 12,
+    "title": "Mon parcours",
+    "summary": "Un résumé",
+    "description": "Description du parcours",
+    "created_at": "2012-04-23T18:25:43.511Z",
+    "updated_at": "2012-04-23T18:25:43.511Z",
+    "liked": true,
+    "highlighted": false,
+    "cover": {
+      "upload_job_id": 54
+    },
+    "editorialist": {
+      "id": 22,
+      "name": "John"
+    },
+    "customer": `<customer> <Détail de l'objet customer_>`_,
+    "city": {
+      "id": 32,
+      "place_id": "aGVsbG8K",
+      "name": "Paris",
+      "formatted_address": "Paris, France"
+    },
+    "capsules": [`<capsule> Détail d'un objet capsule_>`_, ...]
+  }
+
+**Particularité** la propriété ``cover[upload_job_id]`` : le traitement de l'image de couverture est asynchrone. Cette propriété
+donne donc un identifiant de job qui permet de suivre (polling) le statut du job qui traite l'image. 
+Voir `Jobs asynchrones <https://github.com/1dtouch/api-docs/wiki/DC-BO-API#jobs-asynchrones>`_
+
+
 Éditer un journey
 -----------------
+
+::
+
+  PUT /bo/journeys/:id
+
+
+Le format de la requête et de la réponse sont les même que pour `Créer un journey`_
 
 Obtenir les données pour la création d'un journey
 -------------------------------------------------
