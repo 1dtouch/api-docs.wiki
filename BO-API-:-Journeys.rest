@@ -206,22 +206,23 @@ Requête
 
   {
     "journey": {
-    "title": "Mon parcours",
-    "summary": "Un résumé",
-    "description": "Description du parcours",
-    "divercities_customer_id": 35,
-    "editorialist_id": 22,
-    "original_cover_url": "http://imagehost.com/image.png",
-    "city_id": 54,
-    "liked": true,
-    "highlighted": false,
-    },
-    "journey_items": [{
-      "divercities_capsule_id": 12,
-      "position": 0
-    },
-      ...
-    ]
+      "title": "Mon parcours",
+      "summary": "Un résumé",
+      "description": "Description du parcours",
+      "divercities_customer_id": 35,
+      "editorialist_id": 22,
+      "original_cover_url": "http://imagehost.com/image.png",
+      "city_id": 54,
+      "liked": true,
+      "highlighted": false,
+      },
+      "journey_items": [{
+        "divercities_capsule_id": 12,
+        "position": 0
+      },
+        ...
+      ]
+    }
   }   
 
 
@@ -240,6 +241,11 @@ editorialist_id*                           number    ID de l'editorialiste à as
 original_cover_url                         string    URL de l'image a utiliser comme couverture du parcours. Cette image sera copiée sur notre serveur et traitée.
                                                      Le traitement de l'image est asynchrone. Voir l'objet retourné en réponse à la requête pour faire un suivi du
                                                      traitement et gérer les erreurs éventuelles.
+city_id                                    number    ID de la ville à laquelle le parcours doit être rattaché. Pour connaître la valeur d'ID utilisé,
+                                                     voir la liste des villes existantes renvoyées par le 
+                                                     endpoint `Obtenir les données pour la création d'un journey`_. Si la ville n'existe pas déjà,
+                                                     il faut la créer, et un ID se verra attribué. Voir les endpoints de 
+                                                     `gestion des villes <https://github.com/1dtouch/api-docs/wiki/BO-API-:-Divers.rest#Villes>`_.
 liked                                      boolean   Indique si le parcours fait partie de la catégorie "Coups de cœur" de la homepage de l'application (attention, 
                                                      à ne pas confondre avec le concept de like utilisateur)
 highlighted                                boolean   Indique si le parcours fait partie de la catégorie "À la une" de la homepage de l'application.
