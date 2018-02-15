@@ -183,12 +183,12 @@ Nom                     Type      Description
 ======================= ========= ================= 
 original_cover_url      string    URL de l'image qui a servi d'original pour la couverture du parcours. Cette image est a priori
                                   hébergée indépendamment. Si tout se passe bien, l'image a été copié sur notre propre serveur après 
-                                  sauvegarde de la capsule (c'est cette version que nous contrôlons qui est utilisée). On garde néanmoins
+                                  sauvegarde du parcours (c'est cette version que nous contrôlons qui est utilisée). On garde néanmoins
                                   l'info de l'URL d'origine, afin de détecter un changement d'image (l'éditorialiste indique une nouvelle URL).
-aasm_state              string    Statut d'éditorialisation de la capsule. Prend les valeurs parmi ``draft`` et ``active``.
-liked                   boolean   Indique si la capsule fait partie de la catégorie "Coups de cœur" de la homepage de l'application (attention, 
+aasm_state              string    Statut d'éditorialisation du parcours. Prend les valeurs parmi ``draft`` et ``active``.
+liked                   boolean   Indique si le parcours fait partie de la catégorie "Coups de cœur" de la homepage de l'application (attention, 
                                   à ne pas confondre avec le concept de like utilisateur)
-highlighted             boolean   Indique si la capsule fait partie de la catégorie "À la une" de la homepage de l'application.
+highlighted             boolean   Indique si le parcours fait partie de la catégorie "À la une" de la homepage de l'application.
 city_id                 number    ID pour indiquer la ville auquel le parcours est rattaché. Les villes sont stockées dans la base de données 
                                   et se voient donc attribuer un ID.
 ======================= ========= ================= 
@@ -298,5 +298,52 @@ Le format de la requête et de la réponse sont les même que pour `Créer un jo
 Obtenir les données pour la création d'un journey
 -------------------------------------------------
 
+Requête
+"""""""
+
+::
+  
+  GET /bo/journeys/new
+
+Réponse
+"""""""
+
+::
+
+  {
+    "editorialists": [{
+      "id": 55",
+      "name": "John Doe",
+      "email": "jon.doe@email.com"
+    },
+      ...
+    ],
+    "customers": [{
+      "id": 32,
+      "name": "Mon client",
+      "email": "client@email.com"
+    },
+      ...
+    ],
+    "cities": [{
+      "id": 32,
+      "place_id": "aGVsbG8K",
+      "name": "Paris",
+      "formatted_address": "Paris, France"
+    },
+      ...
+    ]
+  }
+
+
 Changer l'état de publication d'un journey
 ------------------------------------------
+
+::
+
+  /bo/journeys/:id/<publication_action>
+
+
+Avec <publication_action> une des valeurs suivantes : ``publish``, ``unpublish``. Ce qui permet respectivement
+de transitionner le parcours vers l'état ``active`` (action ``publish``) ou ``draft`` (action ``unpublish``).
+
