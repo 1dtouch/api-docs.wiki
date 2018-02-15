@@ -28,7 +28,7 @@ Réponse
   }]
 
 Catégories
-""""""""""
+==========
 
 Liste des catégories existantes. Les catégories peuvent être associées aux capsules.
 
@@ -47,6 +47,8 @@ Réponse
   }, {
     ...
   }]
+
+
 
 Villes
 ======
