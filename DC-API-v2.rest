@@ -1116,12 +1116,12 @@ Schema d'une capsule
       {
         "id": 1,
         "position": 1,
-        "description": "Lorem ipsum dolor sin amet",
+        "source": "Source",
         "resource": <resource-object>
       }, {
         "id": 2,
         "position": 2,
-        "description": "Lorem ipsum dolor sin amet",
+        "source": "Source",
         "resource": `<resource-object> <Resource object (capsule item)_>`_
       }
     ],
@@ -1416,12 +1416,12 @@ Status: 200 OK
       {
         "id": 1,
         "position": 1,
-        "description": "Lorem ipsum dolor sin amet",
+        "source": "Source",
         "resource": <resource-object>
       }, {
         "id": 2,
         "position": 2,
-        "description": "Lorem ipsum dolor sin amet",
+        "source": "Source",
         "resource": `<resource-object> <Resource object (capsule item)_>`_
       }
     ],
@@ -1678,7 +1678,7 @@ Dans le cadre d'un object `capsule_item` :
   {
     "id": 5,
     "position": 5,
-    "description": "Lorem ipsum dolor sin amet",
+    "source": "Source",
     "resource": <resource-object>,
   }
 

@@ -963,12 +963,12 @@ Status: 200 OK
     {
       "id": 1,
       "position": 1,
-      "description": "Lorem ipsum dolor sin amet",
+      "source": "Source",
       "resource": <resource-object>
     }, {
       "id": 2,
       "position": 2,
-      "description": "Lorem ipsum dolor sin amet",
+      "source": "Source",
       "resource": <resource-object>
     }
   ],
@@ -1032,7 +1032,7 @@ Où `<resource-object>` peut représenter plusieurs types de resources.
 {
   "id": 5,
   "position": 5,
-  "description": "Lorem ipsum dolor sin amet",
+  "source": "Source",
   "resource":
   {
     "id": 10444,
@@ -1082,7 +1082,7 @@ Où `<resource-object>` peut représenter plusieurs types de resources.
     {
       "id": 5,
       "position": 5,
-      "description": "Lorem ipsum dolor sin amet",
+      "source": "Source",
       "resource":
       {
         "id": 390,
@@ -1106,7 +1106,7 @@ Où `<resource-object>` peut représenter plusieurs types de resources.
     {
       "id": 5,
       "position": 5,
-      "description": "Lorem ipsum dolor sin amet",
+      "source": "Source",
       "resource":
       {
         "id": 391,
@@ -1130,7 +1130,7 @@ Où `<resource-object>` peut représenter plusieurs types de resources.
     {
       "id": 5,
       "position": 5,
-      "description": "Lorem ipsum dolor sin amet",
+      "source": "Source",
       "resource":
       {
         "id": 391,
@@ -1154,7 +1154,7 @@ Où `<resource-object>` peut représenter plusieurs types de resources.
     {
       "id": 5,
       "position": 5,
-      "description": "Lorem ipsum dolor sin amet",
+      "source": "Source",
       "resource":
       {
         "id": 401,
@@ -1183,7 +1183,7 @@ Où `<resource-object>` peut représenter plusieurs types de resources.
     {
       "id": 5,
       "position": 5,
-      "description": "Lorem ipsum dolor sin amet",
+      "source": "Source",
       "resource":
       {
         "id": 391,
@@ -1207,7 +1207,7 @@ Où `<resource-object>` peut représenter plusieurs types de resources.
     {
       "id": 5,
       "position": 5,
-      "description": "Lorem ipsum dolor sin amet",
+      "source": "Source",
       "resource":
       {
         "id": 392,
@@ -1237,7 +1237,7 @@ Où `<resource-object>` peut représenter plusieurs types de resources.
     {
       "id": 5,
       "position": 5,
-      "description": "Lorem ipsum dolor sin amet",
+      "source": "Source",
       "resource":
       {
         "id": 387,
@@ -1266,7 +1266,7 @@ Où `<resource-object>` peut représenter plusieurs types de resources.
     {
       "id": 5,
       "position": 5,
-      "description": "Lorem ipsum dolor sin amet",
+      "source": "Source",
       "resource":
       {
         "id": 391,
@@ -1659,7 +1659,7 @@ Détail du parcours
       {
         "id": 8,
         "position": 1,
-        "description": "Lorem ipsum dolor sin amet",
+        "source": "Source",
         "resource":
         {
           "id": 87984,
@@ -1697,7 +1697,7 @@ Détail du parcours
       {
         "id": 9,
         "position": 2,
-        "description": "Lorem ipsum dolor sin amet",
+        "source": "Source",
         "resource":
         {
           "id": 15057,

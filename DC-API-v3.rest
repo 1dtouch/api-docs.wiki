@@ -66,12 +66,12 @@ Status: 200 OK
       {
         "id": 1,
         "position": 1,
-        "description": "Lorem ipsum dolor sin amet",
+        "source": "Source",
         "resource": <resource-object>
       }, {
         "id": 2,
         "position": 2,
-        "description": "Lorem ipsum dolor sin amet",
+        "source": "Source",
         "resource": `<resource-object> <https://github.com/1dtouch/api-docs/wiki/DC-API-v2#resource-object-capsule-item>`_
       }
     ],
